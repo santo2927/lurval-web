@@ -308,5 +308,6 @@ if(!selected){$("ed-invoice-meta").textContent="Sin factura disponible";$("ed-br
 $("ed-invoice-meta").textContent=`${selected.store} · ${selected.month} · ${selected.kwh.toLocaleString("es-ES")} kWh`;$("ed-breakdown").innerHTML=selected.parts.map((v,i)=>`<div class="ed-break-row"><label for="ed-part-${i}">${names[i]}</label><input id="ed-part-${i}" type="number" min="0" step="0.01" value="${v.toFixed(2)}" data-part="${i}" aria-label="Importe de ${names[i]} en euros"></div>`).join("");$("ed-invoice-total").textContent=euro(total(selected))}
 monthEl.addEventListener("change",render);storeEl.addEventListener("change",render);invoiceEl.addEventListener("change",render);$("ed-breakdown").addEventListener("change",e=>{const i=Number(e.target.dataset.part),x=invoices.find(y=>y.id===invoiceEl.value);if(x&&Number.isFinite(i)){x.parts[i]=Math.max(0,Number(e.target.value)||0);render()}});render()})();
   </script>
+<script defer src="/a.js"></script>
 </body>
 </html>
