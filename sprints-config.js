@@ -4,11 +4,11 @@ window.LURVAL_SPRINTS = {
     "sprintId": "spr_bici-vale_4e203cee",
     "productId": "bici-vale",
     "status": "OPEN",
-    "deadlineIso": null,
+    "deadlineIso": "2026-12-25T10:13:12.671724+00:00",
     "depositEur": 1.0,
     "finalPriceLabel": "16,80 €/mes (−30 % PARA SIEMPRE Founding Beta sobre 24,00 €/mes)",
-    "paymentLinkUrl": "https://buy.stripe.com/9B68wQ81gdyx9Qs2txe3e05",
-    "livemode": true
+    "paymentLinkUrl": "",
+    "livemode": false
   },
   "factura-energia-locales": {
     "sprintId": "spr_factura-energia-locales_8912760a",
@@ -17,8 +17,8 @@ window.LURVAL_SPRINTS = {
     "deadlineIso": null,
     "depositEur": 1.0,
     "finalPriceLabel": "20,30 €/mes (−30 % PARA SIEMPRE Founding Beta sobre 29,00 €/mes)",
-    "paymentLinkUrl": "https://buy.stripe.com/cNiaEY95kbqpfaMgkne3e04",
-    "livemode": true
+    "paymentLinkUrl": "",
+    "livemode": false
   },
   "obra-entregada": {
     "sprintId": "spr_obra-entregada_c89c5d69",
@@ -27,8 +27,8 @@ window.LURVAL_SPRINTS = {
     "deadlineIso": null,
     "depositEur": 1.0,
     "finalPriceLabel": "20,30 €/mes (−30 % Founding Beta sobre 29,00 €/mes)",
-    "paymentLinkUrl": "https://buy.stripe.com/28E9AU0yO3XX8Mofgje3e03",
-    "livemode": true
+    "paymentLinkUrl": "",
+    "livemode": false
   },
   "woo-audit": {
     "sprintId": "spr_woo-audit_36d410ba",
@@ -37,8 +37,8 @@ window.LURVAL_SPRINTS = {
     "deadlineIso": null,
     "depositEur": 1.0,
     "finalPriceLabel": "27,30 €/mes (-30 % Founding Beta sobre 39 €/mes)",
-    "paymentLinkUrl": "https://buy.stripe.com/cNieVe3L0dyx1jW8RVe3e02",
-    "livemode": true
+    "paymentLinkUrl": "",
+    "livemode": false
   },
   "nutri": {
     "sprintId": "spr_nutri_adf1533c",
@@ -47,7 +47,7 @@ window.LURVAL_SPRINTS = {
     "deadlineIso": null,
     "depositEur": 1.0,
     "finalPriceLabel": "Desde 9 €/mes (0 € sin pacientes) · -30 % Founding Beta",
-    "paymentLinkUrl": "https://buy.stripe.com/cNibJ2a9o521d2E9VZe3e01",
-    "livemode": true
+    "paymentLinkUrl": "",
+    "livemode": false
   }
 };
