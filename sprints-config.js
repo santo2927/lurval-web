@@ -3,12 +3,13 @@ window.LURVAL_SPRINTS = {
   "bici-vale": {
     "sprintId": "spr_bici-vale_4e203cee",
     "productId": "bici-vale",
-    "status": "OPEN",
+    "status": "LAUNCHED",
     "deadlineIso": "2026-12-25T10:13:12.671724+00:00",
     "depositEur": 1.0,
     "finalPriceLabel": "16,80 €/mes (−30 % PARA SIEMPRE Founding Beta sobre 24,00 €/mes)",
     "paymentLinkUrl": "",
-    "livemode": false
+    "livemode": false,
+    "appUrl": "https://lurval-app-bici-vale.santo2927.workers.dev"
   },
   "factura-energia-locales": {
     "sprintId": "spr_factura-energia-locales_8912760a",
