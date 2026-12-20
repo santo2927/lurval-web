@@ -1,5 +1,75 @@
 window.LURVAL_PROJECTS = [
   {
+  "id": "bici-vale",
+  "categories": [
+    "saas"
+  ],
+  "domain": "www.lurval.com/bici-vale",
+  "statusClass": "state-beta",
+  "status": {
+    "es": "PUBLIC BETA",
+    "en": "PUBLIC BETA"
+  },
+  "liveUrl": "https://www.lurval.com/bici-vale/",
+  "title": {
+    "es": "BiciVale",
+    "en": "BiciVale"
+  },
+  "summary": {
+    "es": "Flujo ligero de recepción, diagnóstico por componentes, presupuesto con opciones y aprobación del cliente mediante enlace. El taller ve el estado de cada reparación y puede avisar cuando espera una pieza o la bici está lista.",
+    "en": "Flujo ligero de recepción, diagnóstico por componentes, presupuesto con opciones y aprobación del cliente mediante enlace. El taller ve el estado de cada reparación y puede avisar cuando espera una pieza o la bici está lista."
+  },
+  "problem": {
+    "es": "El diagnóstico, el coste de piezas y la autorización del cliente suelen circular entre notas, llamadas y mensajes. Se pierde tiempo aclarando qué se aprobó, y el taller no siempre puede explicar de un vistazo qué falta para entregar la bicicleta.",
+    "en": "El diagnóstico, el coste de piezas y la autorización del cliente suelen circular entre notas, llamadas y mensajes. Se pierde tiempo aclarando qué se aprobó, y el taller no siempre puede explicar de un vistazo qué falta para entregar la bicicleta."
+  },
+  "solution": {
+    "es": "Flujo ligero de recepción, diagnóstico por componentes, presupuesto con opciones y aprobación del cliente mediante enlace. El taller ve el estado de cada reparación y puede avisar cuando espera una pieza o la bici está lista.",
+    "en": "Flujo ligero de recepción, diagnóstico por componentes, presupuesto con opciones y aprobación del cliente mediante enlace. El taller ve el estado de cada reparación y puede avisar cuando espera una pieza o la bici está lista."
+  },
+  "flow": {
+    "es": [
+      "Demo Interactiva Gratis",
+      "Reserva 1 € Reembolsable",
+      "Desarrollo Automático + QA",
+      "Lanzamiento bici-vale.lurval.com"
+    ],
+    "en": [
+      "Free Interactive Demo",
+      "€1 Refundable Hold",
+      "Auto Dev + QA",
+      "Launch bici-vale.lurval.com"
+    ]
+  },
+  "arch": {
+    "es": [
+      "Demo 100 % en navegador con datos interactivos y cero cookies de rastreo.",
+      "Reserva reembolsable de 1 € en Stripe (X − 1 € si nace, 100 % devuelto si no se lanza)."
+    ],
+    "en": [
+      "100% in-browser interactive demo with zero tracking cookies.",
+      "€1 refundable Stripe reservation (X − €1 if launched, 100% returned otherwise)."
+    ]
+  },
+  "highlights": {
+    "es": [
+      "Identificado y lanzado por la fábrica diaria de Lurval para el nicho: Talleres independientes de bicicletas y bicicletas eléctricas con pocos mecánicos..",
+      "Precio Founding Beta estimado: 16.80 €/mes (−30 % sobre 24.00 €/mes)."
+    ],
+    "en": [
+      "Discovered and launched by Lurval's daily venture pipeline for: Talleres independientes de bicicletas y bicicletas eléctricas con pocos mecánicos..",
+      "Founding Beta pricing: €16.80/mo (-30% off €24.00/mo)."
+    ]
+  },
+  "tags": [
+    "Public Beta",
+    "SaaS",
+    "Stripe",
+    "Zero-Cookies"
+  ]
+},
+
+  {
   "id": "factura-energia-locales",
   "categories": [
     "saas"
