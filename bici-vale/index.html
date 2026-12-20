@@ -284,7 +284,8 @@
             btnEl.style.cursor = "not-allowed";
           } else {
             btnEl.disabled = false;
-            btnEl.textContent = (sp && sp.paymentLinkUrl)
+            if (sp && sp.status === "LAUNCHED" && sp.appUrl) btnEl.textContent = "Abrir " + productTitle + " →";
+            else btnEl.textContent = (sp && sp.paymentLinkUrl)
               ? "Reservar lanzamiento por 1 € (reembolsable) →"
               : "Reservar lanzamiento por 1 € (activando pasarela Stripe...)";
           }
@@ -293,6 +294,7 @@
       if (btnEl) {
         btnEl.addEventListener("click", () => {
           const st = computeState();
+          if (sp && sp.status === "LAUNCHED" && sp.appUrl) { window.location.href = sp.appUrl; return; }
           if (st.closed) return;
           if (chkEl && !chkEl.checked) {
             statusEl.style.color = "#fca5a5";
