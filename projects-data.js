@@ -1,5 +1,75 @@
 window.LURVAL_PROJECTS = [
   {
+  "id": "varadero-vivo",
+  "categories": [
+    "saas"
+  ],
+  "domain": "www.lurval.com/varadero-vivo",
+  "statusClass": "state-beta",
+  "status": {
+    "es": "PUBLIC BETA",
+    "en": "PUBLIC BETA"
+  },
+  "liveUrl": "https://www.lurval.com/varadero-vivo/",
+  "title": {
+    "es": "Varadero Vivo",
+    "en": "Varadero Vivo"
+  },
+  "summary": {
+    "es": "Cada varadero planifica y comparte un calendario que cruza amarres en seco, rutas del pórtico y fechas de botadura.",
+    "en": "Cada varadero planifica y comparte un calendario que cruza amarres en seco, rutas del pórtico y fechas de botadura."
+  },
+  "problem": {
+    "es": "Un barco mal aparcado bloquea botaduras y obliga a pagar maniobras extra.",
+    "en": "Un barco mal aparcado bloquea botaduras y obliga a pagar maniobras extra."
+  },
+  "solution": {
+    "es": "Cada varadero planifica y comparte un calendario que cruza amarres en seco, rutas del pórtico y fechas de botadura.",
+    "en": "Cada varadero planifica y comparte un calendario que cruza amarres en seco, rutas del pórtico y fechas de botadura."
+  },
+  "flow": {
+    "es": [
+      "Demo Interactiva Gratis",
+      "Reserva 1 € Reembolsable",
+      "Desarrollo Automático + QA",
+      "Lanzamiento varadero-vivo.lurval.com"
+    ],
+    "en": [
+      "Free Interactive Demo",
+      "€1 Refundable Hold",
+      "Auto Dev + QA",
+      "Launch varadero-vivo.lurval.com"
+    ]
+  },
+  "arch": {
+    "es": [
+      "Demo 100 % en navegador con datos interactivos y cero cookies de rastreo.",
+      "Reserva reembolsable de 1 € en Stripe (X − 1 € si nace, 100 % devuelto si no se lanza)."
+    ],
+    "en": [
+      "100% in-browser interactive demo with zero tracking cookies.",
+      "€1 refundable Stripe reservation (X − €1 if launched, 100% returned otherwise)."
+    ]
+  },
+  "highlights": {
+    "es": [
+      "Identificado y lanzado por la fábrica diaria de Lurval para el nicho: Varaderos náuticos del Mediterráneo español.",
+      "Precio Founding Beta estimado: 90.30 €/mes (−30 % sobre 129.00 €/mes)."
+    ],
+    "en": [
+      "Discovered and launched by Lurval's daily venture pipeline for: Varaderos náuticos del Mediterráneo español.",
+      "Founding Beta pricing: €90.30/mo (-30% off €129.00/mo)."
+    ]
+  },
+  "tags": [
+    "Public Beta",
+    "SaaS",
+    "Stripe",
+    "Zero-Cookies"
+  ]
+},
+
+  {
   "id": "bici-vale",
   "categories": [
     "saas"

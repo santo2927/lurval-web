@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Varadero Vivo by Lurval — Public Beta Interactiva</title>
+  <meta name="description" content="Mueve un barco en 3D antes de bloquear el varadero" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg?v=7" />
+  <link rel="stylesheet" href="/header.css?v=3" />
+  <style>
+    @view-transition { navigation: auto; }
+    :root {
+      --bg: #050816; --card: rgba(15,23,42,0.78); --border: rgba(148,163,184,0.2);
+      --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --accent2: #22c55e;
+      --mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: 'Inter', system-ui, sans-serif; color: var(--text);
+      background: radial-gradient(circle at 12% 10%, rgba(56,189,248,0.14), transparent 38%),
+                  radial-gradient(circle at 88% 18%, rgba(99,102,241,0.14), transparent 42%), var(--bg);
+      min-height: 100vh; line-height: 1.55; overflow-x: hidden;
+    }
+    #demo svg { max-width: 100%; max-height: 220px; }
+    #demo img { max-width: 100%; height: auto; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+    header {
+      position: sticky; top: 0; z-index: 40; backdrop-filter: blur(14px);
+      background: rgba(5,8,22,0.82); border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 800; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+      font-family: var(--mono); font-size: 0.74rem; font-weight: 600;
+      background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.35); color: #7dd3fc;
+    }
+    .hero { padding: 48px 0 26px; }
+    .hero h1 { margin: 14px 0 12px; font-size: clamp(1.9rem, 3.8vw, 2.9rem); line-height: 1.12; letter-spacing: -0.02em; }
+    .grad { background: linear-gradient(135deg, #38bdf8, #818cf8, #22c55e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { color: #cbd5e1; max-width: 70ch; font-size: 1.02rem; margin: 0 0 20px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 24px; margin-bottom: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 11px; font-weight: 700; font-size: 0.92rem;
+      border: 0; cursor: pointer; text-decoration: none; transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-primary { background: linear-gradient(135deg, #22c55e, #0ea5e9); color: #04131c; }
+    .btn-ghost { background: rgba(15,23,42,0.85); color: var(--text); border: 1px solid var(--border); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    input, select, textarea {
+      width: 100%; background: rgba(2,6,23,0.8); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-family: inherit;
+    }
+    footer {
+      padding: 28px 0 42px; color: var(--muted); font-size: 0.82rem;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      border-top: 1px solid var(--border); margin-top: 30px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    #vv-demo{color-scheme:dark;box-sizing:border-box;padding:clamp(16px,4vw,34px);border:1px solid #25344f;border-radius:24px;background:radial-gradient(ellipse at top left,#102a46,transparent 64%),#050816;color:#f1f5f9;font:400 15px/1.45 system-ui,sans-serif}
+#vv-demo *{box-sizing:border-box}
+#vv-demo .vv-header{max-width:660px;margin-bottom:22px}
+#vv-demo .vv-eyebrow{color:#7dd3fc;font-size:.72rem;font-weight:750;letter-spacing:.12em}
+#vv-demo h2{margin:8px 0;font-size:clamp(1.55rem,4vw,2.55rem);line-height:1.08;letter-spacing:-.035em;text-wrap:balance}
+#vv-demo p{margin:0;color:#bfcee2}
+#vv-demo .vv-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}
+#vv-demo .vv-plan,#vv-demo .vv-schedule{min-width:0;padding:clamp(12px,2vw,18px);border:1px solid #2a3b55;border-radius:18px;background:#0f172acc;backdrop-filter:blur(10px)}
+#vv-demo .vv-plan-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 12px;margin-bottom:10px}
+#vv-demo .vv-plan-head span,#vv-demo small{color:#b6c9e0;font-size:.76rem}
+#vv-demo .vv-map{display:block;width:100%;height:auto;border-radius:16px;overflow:hidden}
+#vv-demo .vv-yacht{cursor:grab;touch-action:none;user-select:none}
+#vv-demo .vv-map.vv-dragging,#vv-demo .vv-map.vv-dragging .vv-yacht{cursor:grabbing}
+#vv-demo .vv-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+#vv-demo button{min-height:44px;padding:5px;border:1px solid #415675;border-radius:9px;background:#111e34;color:#e2e8f0;font:inherit;font-size:.79rem;line-height:1.15;cursor:pointer}
+#vv-demo button:hover{border-color:#7dd3fc}
+#vv-demo button[aria-pressed="true"]{background:#082f49;border-color:#38bdf8;color:#e0f2fe}
+#vv-demo button:focus-visible{outline:2px solid #7dd3fc;outline-offset:3px}
+#vv-demo h3{margin:0 0 12px;font-size:1rem}
+#vv-demo .vv-kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#vv-demo .vv-kpis div{display:grid;gap:3px;padding:10px;border:1px solid #2a3b55;border-radius:12px;background:#05081680}
+#vv-demo .vv-kpis strong{font-size:1.75rem;line-height:1;color:#86efac}
+#vv-demo .vv-kpis div:last-child strong{color:#fcd34d}
+#vv-demo .vv-kpis span{font-size:.76rem;color:#bfcee2}
+#vv-demo .vv-timeline{list-style:none;margin:12px 0;padding:0}
+#vv-demo .vv-timeline li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;padding:9px 0;border-bottom:1px solid #293b54;font-size:.85rem}
+#vv-demo .vv-timeline time{color:#7dd3fc;font-variant-numeric:tabular-nums}
+#vv-demo .vv-timeline li div{flex:1 1 105px}
+#vv-demo small{display:block}
+#vv-demo [data-launch]{padding:3px 7px;border-radius:999px;background:#fbbf2420;color:#fde68a;font-size:.7rem;font-weight:700}
+#vv-demo [data-launch].vv-open{background:#22c55e22;color:#bbf7d0}
+#vv-demo .vv-note{min-height:2.9em;font-size:.82rem}
+@media(max-width:730px){#vv-demo .vv-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="lurval-nav-wrap">
+    <nav class="lurval-nav">
+      <a class="lurval-brand" href="/">
+        <img class="lurval-brand-logo" src="/logo.svg?v=7" alt="Lurval logo" width="34" height="34" />
+        <span>lurval<span class="lurval-brand-dot">.com/varadero-vivo</span></span>
+      </a>
+      <div class="lurval-nav-links">
+        <a href="/me">Sobre mí</a>
+        <a href="/aviso-legal">Aviso Legal</a>
+        <a href="/privacidad">Privacidad</a>
+        <a href="/terminos">Términos</a>
+        <a href="/contacto">Contacto</a>
+      </div>
+      <div class="lurval-nav-actions">
+        <a class="lurval-btn-linkedin" href="https://www.linkedin.com/in/afsanroman" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <button class="lurval-btn-reserve-nav" type="button" onclick="document.getElementById('beta').scrollIntoView({behavior:'smooth'})">Reservar</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="text-align:center;max-width:840px;margin:0 auto;">
+      <h1 style="margin:0 0 12px;">Varadero Vivo<br /><span class="grad">Mueve un barco en 3D antes de bloquear el varadero</span></h1>
+      <p class="lead" style="margin:0 auto;">Cada varadero planifica y comparte un calendario que cruza amarres en seco, rutas del pórtico y fechas de botadura.</p>
+    </section>
+
+    <!-- INTERACTIVE VISUAL DEMO -->
+    <section id="demo" class="card" style="border-color:rgba(56,189,248,0.38);">
+      <div id="vv-demo">
+  <header class="vv-header">
+    <span class="vv-eyebrow">VARADERO VIVO · DEMO INTERACTIVA</span>
+    <h2>Mueve un barco en 3D antes de bloquear el varadero</h2>
+    <p>Arrastra el yate a una plaza lateral o elígela debajo del plano. Verás al instante qué botaduras tienen vía libre.</p>
+  </header>
+
+  <div class="vv-grid">
+    <div class="vv-plan">
+      <div class="vv-plan-head"><strong>Plano del varadero</strong><span>Escenario ficticio</span></div>
+      <svg class="vv-map" width="460" height="232" viewBox="0 0 460 232" aria-hidden="true">
+        <defs>
+          <linearGradient id="vv-water" x2="0" y2="1">
+            <stop stop-color="#101e35"/>
+            <stop offset="1" stop-color="#082f49"/>
+          </linearGradient>
+          <g id="vv-boat">
+            <ellipse cx="1" cy="5" rx="28" ry="11" fill="#020617" opacity=".55"/>
+            <path d="M-26 -4 -11 5 15 7 29 1 17 11 -9 14 -25 6Z" fill="#0284c7"/>
+            <path d="M-26 -4 -12 -12 12 -10 29 1 15 7 -11 5Z" fill="#e0f2fe"/>
+            <path d="M-13 -7 -5 -15 10 -12 15 -5 5 0 -10 -2Z" fill="#f8fafc"/>
+            <path d="M-5 -12 8 -10 12 -5 5 -2 -7 -4Z" fill="#036987"/>
+          </g>
+        </defs>
+        <rect width="460" height="232" rx="16" fill="url(#vv-water)"/>
+        <path d="M10 173h42m315 24h78m-99 12h38M315 43h68m-25 16h55M22 75h37" stroke="#38bdf8" opacity=".23"/>
+        <polygon id="vv-dock-side" fill="#17243a"/>
+        <polygon id="vv-dock" fill="#273750" stroke="#526580"/>
+        <g id="vv-pads"></g>
+        <g id="vv-tracks" fill="none" stroke="#8195b1" stroke-width="3" stroke-dasharray="3 5"></g>
+        <g id="vv-routes" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></g>
+        <g id="vv-labels"></g>
+        <g id="vv-yacht" class="vv-yacht">
+          <ellipse cx="1" cy="4" rx="37" ry="20" fill="#38bdf8" fill-opacity=".15" stroke="#7dd3fc" stroke-dasharray="4 4"/>
+          <use href="#vv-boat"/>
+          <rect x="-26" y="-38" width="52" height="17" rx="8.5" fill="#082f49" stroke="#38bdf8"/>
+          <text y="-26" text-anchor="middle" fill="#e0f2fe" font-size="10" font-weight="700">YATE</text>
+          <rect x="-39" y="-39" width="78" height="61" fill="transparent"/>
+        </g>
+      </svg>
+      <div class="vv-controls" role="group" aria-label="Ubicación del yate">
+        <button type="button" data-slot="centro" aria-pressed="true">Paso central</button>
+        <button type="button" data-slot="norte" aria-pressed="false">Plaza norte</button>
+        <button type="button" data-slot="sur" aria-pressed="false">Plaza sur</button>
+      </div>
+    </div>
+
+    <div class="vv-schedule">
+      <h3>Botaduras de hoy</h3>
+      <div class="vv-kpis" aria-hidden="true">
+        <div><strong data-kpi="free">0</strong><span>Con vía libre</span></div>
+        <div><strong data-kpi="blocked">2</strong><span>Bloqueadas</span></div>
+      </div>
+      <ol class="vv-timeline">
+        <li><time datetime="09:30">09:30</time><div><strong>Mar de Sal</strong><small>Salida desde Seco 1</small></div><span data-launch="a">Bloqueada</span></li>
+        <li><time datetime="11:00">11:00</time><div><strong>Brisa de Levante</strong><small>Salida desde Seco 2</small></div><span data-launch="b">Bloqueada</span></li>
+      </ol>
+      <p class="vv-note" role="status" aria-atomic="true">El yate ocupa el paso del pórtico y bloquea las dos botaduras.</p>
+    </div>
+  </div>
+</div>
+    </section>
+
+    <!-- CONCISE LAUNCH RESERVATION -->
+    <section id="beta" class="card" style="border-color:rgba(34,197,94,0.45);">
+      <div id="reservedBanner" hidden style="margin-bottom:16px;padding:14px 16px;border-radius:12px;background:rgba(34,197,94,0.14);border:1px solid rgba(34,197,94,0.45);color:#dcfce7;font-size:0.9rem;">
+        ✅ <b>¡Reserva de 1 € confirmada!</b> Te avisaremos por correo en cuanto finalice la ventana de validación.
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <span class="pill">Plan al lanzar: <s>129,00 €/mes</s> → 90,30 €/mes</span>
+        <span id="sprintCountdown" style="font-family:var(--mono);font-size:0.84rem;font-weight:700;color:#7dd3fc;">✨ Public Beta abierta · Reserva de 1 €</span>
+      </div>
+      <h2 style="margin:4px 0 8px;font-size:1.3rem;">¿Quieres que Varadero Vivo nazca?</h2>
+      <p style="color:var(--muted);font-size:0.91rem;margin:0 0 16px;">
+        Reserva tu plaza con <b>1 € reembolsable en Stripe</b> para que despleguemos la versión completa en producción. Consulta las condiciones y descuentos en <a href="/terminos" style="color:var(--accent);">Términos</a>.
+      </p>
+      <div style="display:grid;gap:12px;max-width:680px;">
+        <label style="display:flex;gap:10px;align-items:flex-start;font-size:0.83rem;color:#cbd5e1;cursor:pointer;">
+          <input id="legalConsent" type="checkbox" style="width:auto;margin-top:3px;" />
+          <span>Acepto los <a href="/terminos" target="_blank" rel="noopener" style="color:var(--accent);">Términos</a> y la <a href="/privacidad" target="_blank" rel="noopener" style="color:var(--accent);">Política de Privacidad</a> de Lurval.</span>
+        </label>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+          <button id="reserveStripeBtn" class="btn btn-primary" type="button">Reservar lanzamiento por 1 € →</button>
+          <span id="formStatus" style="font-size:0.85rem;color:#86efac;"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="yr"></span> Varadero Vivo · <a href="/">lurval.com</a> · <a href="/aviso-legal">Aviso Legal</a> · <a href="/privacidad">Privacidad</a> · <a href="/terminos">Términos</a> · <a href="/contacto">Contacto</a></span>
+    <span>Demo interactiva en navegador</span>
+  </footer>
+
+  <script src="/sprints-config.js?v=4"></script>
+  <script>
+    document.getElementById("yr").textContent = String(new Date().getFullYear());
+    (function initSprintReserve(projectKey, productTitle) {
+      const sp = (window.LURVAL_SPRINTS || {})[projectKey];
+      const badgeEl = document.getElementById("sprintCountdown");
+      const btnEl = document.getElementById("reserveStripeBtn");
+      const chkEl = document.getElementById("legalConsent");
+      const statusEl = document.getElementById("formStatus");
+      const okBanner = document.getElementById("reservedBanner");
+      if (okBanner && new URLSearchParams(window.location.search).get("reserved") === "1") {
+        okBanner.hidden = false;
+      }
+      function computeState() {
+        if (!sp || (sp.status === "OPEN" && !sp.deadlineIso)) {
+          return { text: "✨ Public Beta abierta · Reserva de 1 €", closed: false, cls: "" };
+        }
+        if (sp.status === "LAUNCHED") {
+          return { text: "🚀 ¡Este proyecto nace oficialmente y pasa a LIVE!", closed: false, cls: "launched" };
+        }
+        if (sp.status === "CANCELLED") {
+          return { text: "💤 Este proyecto no se lanzó — Reservas de 1 € devueltas al 100 %", closed: true, cls: "expired" };
+        }
+        const diffMs = new Date(sp.deadlineIso).getTime() - Date.now();
+        if (diffMs <= 0) {
+          return { text: "⏰ Cuenta atrás en 0 — Evaluando lanzamiento (si no nace, tu 1 € vuelve al 100 %)", closed: true, cls: "expired" };
+        }
+        const totalMins = Math.floor(diffMs / 60000);
+        const days = Math.floor(totalMins / 1440);
+        const hours = Math.floor((totalMins % 1440) / 60);
+        const mins = totalMins % 60;
+        const t = days > 0
+          ? `${days} ${days === 1 ? "día" : "días"} y ${hours} ${hours === 1 ? "hora" : "horas"}`
+          : (hours > 0 ? `${hours} ${hours === 1 ? "hora" : "horas"} y ${mins} min` : `${Math.max(1, mins)} min`);
+        return { text: `⏳ Quedan ${t} para saber si ${productTitle} nace`, closed: false, cls: "" };
+      }
+      function renderState() {
+        const st = computeState();
+        if (badgeEl) {
+          badgeEl.textContent = st.text;
+          badgeEl.style.color = st.cls === "expired" ? "#fca5a5" : (st.cls === "launched" ? "#86efac" : "#7dd3fc");
+        }
+        if (btnEl) {
+          if (st.closed) {
+            btnEl.disabled = true;
+            btnEl.textContent = "Ventana de reserva cerrada";
+            btnEl.style.opacity = "0.55";
+            btnEl.style.cursor = "not-allowed";
+          } else {
+            btnEl.disabled = false;
+            btnEl.textContent = (sp && sp.paymentLinkUrl)
+              ? "Reservar lanzamiento por 1 € (reembolsable) →"
+              : "Reservar lanzamiento por 1 € (activando pasarela Stripe...)";
+          }
+        }
+      }
+      if (btnEl) {
+        btnEl.addEventListener("click", () => {
+          const st = computeState();
+          if (st.closed) return;
+          if (chkEl && !chkEl.checked) {
+            statusEl.style.color = "#fca5a5";
+            statusEl.innerHTML = "⚠️ Marca la casilla de aceptación de términos y privacidad antes de continuar.";
+            return;
+          }
+          if (sp && sp.paymentLinkUrl) {
+            statusEl.style.color = "#86efac";
+            statusEl.innerHTML = "🔒 Abriendo pasarela segura de Stripe (retención reembolsable de 1,00 €)...";
+            window.location.href = sp.paymentLinkUrl;
+          } else {
+            statusEl.style.color = "#fde68a";
+            statusEl.innerHTML = '⏳ Pasarela Stripe en activación final. Escríbenos desde <a href="/contacto" style="color:#7dd3fc;">lurval.com/contacto</a>.';
+          }
+        });
+      }
+      renderState();
+      setInterval(renderState, 30000);
+    })("varadero-vivo", "Varadero Vivo");
+  </script>
+  <script>
+    (() => {
+  const root = document.querySelector('#vv-demo');
+  if (!root) return;
+  const $ = selector => root.querySelector(selector);
+  const map = $('.vv-map'), yacht = $('#vv-yacht');
+  const buttons = [...root.querySelectorAll('[data-slot]')];
+  const nodes = {a:[0,0], b:[0,2], i:[1,0], j:[1,2], union:[1,1],
+    centro:[2,1], norte:[2,0], sur:[2,2], salida:[3,1]};
+  const edges = [['a','i'],['b','j'],['i','union'],['j','union'],
+    ['union','centro'],['centro','salida'],['centro','norte'],['centro','sur']];
+  const slots = {centro:'Paso central', norte:'Plaza norte', sur:'Plaza sur'};
+  const project = (x,y,z=0) => [177+70*x-56*y,57+27*x+27*y-z];
+  const point = id => project(...nodes[id]);
+  const coords = points => points.map(p => p.join(',')).join(' ');
+  const poly = points => coords(points.map(p => project(...p)));
+  const add = (parent, tag, attrs, text) => {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    Object.entries(attrs).forEach(([k,v]) => el.setAttribute(k,v));
+    if (text != null) el.textContent = text;
+    parent.append(el);
+    return el;
+  };
+  const corners = [[-.41,-.43],[3.43,-.43],[3.43,2.43],[-.41,2.43]];
+  $('#vv-dock').setAttribute('points', poly(corners));
+  $('#vv-dock-side').setAttribute('points', poly([
+    corners[1],corners[2],corners[3],[...corners[3],-12],
+    [...corners[2],-12],[...corners[1],-12]
+  ]));
+  for (const id of ['a','b','norte','sur']) {
+    const [x,y] = nodes[id];
+    add($('#vv-pads'),'polygon',{points:poly([[x-.29,y-.29],[x+.29,y-.29],
+      [x+.29,y+.29],[x-.29,y+.29]]),fill:'#18263c',stroke:'#7b91ae'});
+  }
+  for (const edge of edges) add($('#vv-tracks'),'polyline',{points:coords(edge.map(point))});
+  for (const [id,label] of Object.entries({a:'SECO 1',b:'SECO 2',norte:'NORTE',sur:'SUR',salida:'RAMPA'})) {
+    const [x,y] = point(id);
+    add($('#vv-labels'),'text',{x,y:y+21,fill:'#e2e8f0','font-size':10,
+      'font-weight':700,'text-anchor':'middle'},label);
+  }
+
+  function route(start, blocked) {
+    const seen = new Set([start,blocked]), queue = [[start]];
+    for (const path of queue) {
+      const end = path[path.length-1];
+      if (end === 'salida') return path;
+      for (const edge of edges) {
+        const next = edge[0] === end ? edge[1] : edge[1] === end ? edge[0] : null;
+        if (next && !seen.has(next)) {
+          seen.add(next);
+          queue.push([...path,next]);
+        }
+      }
+    }
+    return null;
+  }
+  const move = ([x,y]) => yacht.setAttribute('transform',`translate(${x} ${y})`);
+  let selected, drag;
+  function select(id, snap = true) {
+    if (snap) move(point(id));
+    if (selected === id) return;
+    selected = id;
+    buttons.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.slot === id)));
+    const layer = $('#vv-routes');
+    layer.replaceChildren();
+    let free = 0;
+    for (const from of ['a','b']) {
+      const path = route(from,id);
+      if (path) free++;
+      const preview = path || route(from,null).slice(0,route(from,null).indexOf(id)+1);
+      add(layer,'polyline',{points:coords(preview.map(point)),stroke:path?'#22c55e':'#fbbf24'});
+      const badge = $(`[data-launch="${from}"]`);
+      badge.textContent = path ? 'Vía libre' : 'Bloqueada';
+      badge.classList.toggle('vv-open',Boolean(path));
+    }
+    $('[data-kpi="free"]').textContent = free;
+    $('[data-kpi="blocked"]').textContent = 2-free;
+    $('.vv-note').textContent = free === 2
+      ? `${slots[id]}: el paso del pórtico queda libre para las dos botaduras.`
+      : 'El yate ocupa el paso del pórtico y bloquea las dos botaduras.';
+  }
+
+  const local = event => new DOMPoint(event.clientX,event.clientY)
+    .matrixTransform(map.getScreenCTM().inverse());
+  yacht.addEventListener('pointerdown', event => {
+    if (drag || !event.isPrimary || event.button !== 0) return;
+    const p = local(event), [x,y] = point(selected);
+    drag = {pointer:event.pointerId,start:selected,dx:x-p.x,dy:y-p.y};
+    yacht.setPointerCapture(event.pointerId);
+    map.classList.add('vv-dragging');
+  });
+  function track(event) {
+    const p = local(event);
+    const x = Math.max(40,Math.min(420,p.x+drag.dx));
+    const y = Math.max(43,Math.min(201,p.y+drag.dy));
+    const distance = id => {const [a,b] = point(id); return (x-a)**2+(y-b)**2;};
+    const nearest = Object.keys(slots).reduce((a,b) => distance(a)<=distance(b)?a:b);
+    move([x,y]);
+    select(nearest,false);
+  }
+  yacht.addEventListener('pointermove',event => {
+    if (drag && drag.pointer === event.pointerId) track(event);
+  });
+  function finish(event) {
+    if (!drag || drag.pointer !== event.pointerId) return;
+    if (event.type === 'pointerup') track(event);
+    const destination = event.type === 'pointerup' ? selected : drag.start;
+    drag = null;
+    map.classList.remove('vv-dragging');
+    select(destination);
+  }
+  for (const type of ['pointerup','pointercancel','lostpointercapture']) {
+    yacht.addEventListener(type,finish);
+  }
+  buttons.forEach(button => button.addEventListener('click',() => {
+    if (!drag) select(button.dataset.slot);
+  }));
+  select('centro');
+})();
+  </script>
+</body>
+</html>
