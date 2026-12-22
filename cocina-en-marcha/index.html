@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cocina en Marcha by Lurval — Public Beta Interactiva</title>
+  <meta name="description" content="Que la primera visita sirva para reparar." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg?v=7" />
+  <link rel="stylesheet" href="/header.css?v=3" />
+  <style>
+    @view-transition { navigation: auto; }
+    :root {
+      --bg: #050816; --card: rgba(15,23,42,0.78); --border: rgba(148,163,184,0.2);
+      --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --accent2: #22c55e;
+      --mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: 'Inter', system-ui, sans-serif; color: var(--text);
+      background: radial-gradient(circle at 12% 10%, rgba(56,189,248,0.14), transparent 38%),
+                  radial-gradient(circle at 88% 18%, rgba(99,102,241,0.14), transparent 42%), var(--bg);
+      min-height: 100vh; line-height: 1.55; overflow-x: hidden;
+    }
+    #demo svg { max-width: 100%; max-height: 220px; }
+    #demo img { max-width: 100%; height: auto; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+    header {
+      position: sticky; top: 0; z-index: 40; backdrop-filter: blur(14px);
+      background: rgba(5,8,22,0.82); border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 800; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+      font-family: var(--mono); font-size: 0.74rem; font-weight: 600;
+      background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.35); color: #7dd3fc;
+    }
+    .hero { padding: 48px 0 26px; }
+    .hero h1 { margin: 14px 0 12px; font-size: clamp(1.9rem, 3.8vw, 2.9rem); line-height: 1.12; letter-spacing: -0.02em; }
+    .grad { background: linear-gradient(135deg, #38bdf8, #818cf8, #22c55e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { color: #cbd5e1; max-width: 70ch; font-size: 1.02rem; margin: 0 0 20px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 24px; margin-bottom: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 11px; font-weight: 700; font-size: 0.92rem;
+      border: 0; cursor: pointer; text-decoration: none; transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-primary { background: linear-gradient(135deg, #22c55e, #0ea5e9); color: #04131c; }
+    .btn-ghost { background: rgba(15,23,42,0.85); color: var(--text); border: 1px solid var(--border); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    input, select, textarea {
+      width: 100%; background: rgba(2,6,23,0.8); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-family: inherit;
+    }
+    footer {
+      padding: 28px 0 42px; color: var(--muted); font-size: 0.82rem;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      border-top: 1px solid var(--border); margin-top: 30px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .cem,.cem *{box-sizing:border-box}
+.cem{--bg:#050816;--panel:#0f172a;--sky:#38bdf8;--green:#22c55e;--muted:#b7c5d9;--line:#93c5fd30;max-width:1050px;margin:auto;padding:clamp(16px,4vw,38px);border:1px solid var(--line);border-radius:26px;background:radial-gradient(ellipse at top right,#123554,transparent 52%),var(--bg);color:#f1f5f9;font:400 15px/1.5 system-ui,sans-serif;color-scheme:dark}
+.cem h2,.cem h3,.cem p,.cem dl,.cem dd{margin:0}
+.cem h2{max-width:26ch;font-size:clamp(1.65rem,4vw,2.6rem);line-height:1.1;letter-spacing:-.035em}
+.cem h3{font-size:1.08rem}
+.cem .cem-eyebrow{color:var(--sky);font-size:.75rem;font-weight:750;letter-spacing:.11em;text-transform:uppercase}
+.cem .cem-intro{display:grid;gap:12px;margin-bottom:24px}
+.cem .cem-intro p:not(.cem-eyebrow){max-width:68ch}
+.cem .cem-tag{color:#7dd3fc;font-weight:700}
+.cem .cem-workspace{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+.cem .cem-controls,.cem .cem-status,.cem .cem-handoff,.cem .cem-platforms li{background:#0f172ac9;border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(12px)}
+.cem .cem-controls,.cem .cem-status,.cem .cem-handoff{padding:clamp(14px,2.4vw,22px)}
+.cem .cem-muted,.cem small,.cem .cem-platforms span{color:var(--muted)}
+.cem small{display:block;font-size:.8rem}
+.cem .cem-muted{margin:4px 0 12px}
+.cem .cem-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.cem .cem-row:last-child{padding-bottom:0}
+.cem .cem-row>div{display:grid;gap:7px}
+.cem .cem-step{align-self:start;border-radius:7px;background:#38bdf81a;color:#7dd3fc;padding:3px 7px;font-size:.75rem;font-weight:800}
+.cem label{font-weight:700}
+.cem select,.cem textarea,.cem button{font:inherit;border-radius:9px}
+.cem select,.cem textarea{width:100%;min-width:0;border:1px solid #64748b;background:var(--bg);color:#f1f5f9;padding:8px 10px}
+.cem textarea{resize:vertical}
+.cem button{justify-self:start;border:1px solid transparent;background:var(--sky);color:var(--bg);font-weight:800;padding:7px 13px;cursor:pointer}
+.cem :disabled{opacity:.62;cursor:not-allowed}
+.cem :focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.cem .cem-plate{display:flex;gap:10px;align-items:center;padding:8px 10px;background:#38bdf810;border:1px dashed #38bdf861;border-radius:10px}
+.cem .cem-plate svg{color:var(--sky);flex:none}
+.cem .cem-board{display:grid;gap:12px}
+.cem .cem-badge{display:inline-block;margin:8px 0 14px;padding:4px 11px;border-radius:999px;background:#fbbf2420;color:#fde68a}
+.cem .cem-badge.is-closed{background:#22c55e27;color:#86efac}
+.cem .cem-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.cem .cem-kpis div{padding:7px;background:#050816b0;border-radius:9px;overflow-wrap:anywhere}
+.cem dt{color:var(--muted);font-size:.73rem}
+.cem dd{font-size:.86rem;font-weight:750}
+.cem dd.is-ok{color:#86efac}
+.cem .cem-action{margin-top:14px;padding:10px 12px;border-left:3px solid var(--sky);background:#38bdf810;border-radius:0 9px 9px 0}
+.cem .cem-action strong{display:block;margin:3px 0}
+.cem .cem-handoff h3{margin:5px 0}
+.cem .cem-handoff h3 span{color:var(--sky)}
+.cem .cem-handoff [data-note]{margin-bottom:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.cem .cem-platforms{margin-top:24px}
+.cem .cem-platforms ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;list-style:none;padding:0;margin:8px 0}
+.cem .cem-platforms li{display:grid;align-content:start;gap:3px;padding:11px}
+.cem .cem-platforms li strong{color:#7dd3fc}
+.cem .cem-sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:670px){.cem .cem-workspace,.cem .cem-platforms ul{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="lurval-nav-wrap">
+    <nav class="lurval-nav">
+      <a class="lurval-brand" href="/">
+        <img class="lurval-brand-logo" src="/logo.svg?v=7" alt="Lurval logo" width="34" height="34" />
+        <span>lurval<span class="lurval-brand-dot">.com/cocina-en-marcha</span></span>
+      </a>
+      <div class="lurval-nav-links">
+        <a href="/me">Sobre mí</a>
+        <a href="/aviso-legal">Aviso Legal</a>
+        <a href="/privacidad">Privacidad</a>
+        <a href="/terminos">Términos</a>
+        <a href="/contacto">Contacto</a>
+      </div>
+      <div class="lurval-nav-actions">
+        <a class="lurval-btn-linkedin" href="https://www.linkedin.com/in/afsanroman" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <button class="lurval-btn-reserve-nav" type="button" onclick="document.getElementById('beta').scrollIntoView({behavior:'smooth'})">Reservar</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="text-align:center;max-width:840px;margin:0 auto;">
+      <h1 style="margin:0 0 12px;">Cocina en Marcha<br /><span class="grad">Que la primera visita sirva para reparar.</span></h1>
+      <p class="lead" style="margin:0 auto;">El local identifica el equipo y deja fotos para el relevo. El técnico revisa la avería y reserva el repuesto antes de salir. Si no hay pieza o la prueba final falla, la incidencia sigue abierta con responsable y próxima acción.</p>
+    </section>
+
+    <!-- INTERACTIVE VISUAL DEMO -->
+    <section id="demo" class="card" style="border-color:rgba(56,189,248,0.38);">
+      <section class="cem" data-cem aria-label="Demo de Cocina en Marcha">
+  <header class="cem-intro">
+    <p class="cem-eyebrow">Cocina en Marcha · Beta pública</p>
+    <h2>Un restaurante pierde servicios cuando el técnico llega sin la pieza que necesita la máquina.</h2>
+    <p><strong>18:40, antes de la cena.</strong> El lavavajillas deja de desaguar. Laura avisa por audio y termina su turno. Dani toma el relevo: en el almacén hay una bomba, pero los dos modelos se llaman «Aqua 50».</p>
+    <p class="cem-tag">Que la primera visita sirva para reparar.</p>
+  </header>
+
+  <div class="cem-workspace">
+    <div class="cem-controls">
+      <h3>Prueba la incidencia</h3>
+      <p class="cem-muted">Compara la placa con el stock, reserva la pieza y simula la prueba tras montarla.</p>
+
+      <div class="cem-row">
+        <span class="cem-step" aria-hidden="true">01</span>
+        <div>
+          <label for="cem-model">Placa del equipo</label>
+          <div class="cem-plate">
+            <svg width="38" height="42" viewBox="0 0 38 42" fill="none" aria-hidden="true">
+              <rect x="5" y="3" width="28" height="36" rx="4" stroke="currentColor" stroke-width="2"/>
+              <path d="M6 12h26M10 8h2m3 0h2M11 32h16M12 23c2-4 4 4 7 0s5 4 7 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <div><small>Foto de placa · recreación</small><strong data-plate>Aqua 50 · A50-B</strong></div>
+          </div>
+          <select id="cem-model">
+            <option value="B">Aqua 50 · A50-B</option>
+            <option value="A">Aqua 50 · A50-A</option>
+          </select>
+          <small>Cambia la placa para probar el otro modelo.</small>
+        </div>
+      </div>
+
+      <div class="cem-row">
+        <span class="cem-step" aria-hidden="true">02</span>
+        <div>
+          <label for="cem-stock">Bomba disponible en almacén</label>
+          <select id="cem-stock">
+            <option value="A">1 × BD-50A · solo para A50-A</option>
+            <option value="B">1 × BD-50B · solo para A50-B</option>
+            <option value="">Sin bombas en stock</option>
+          </select>
+          <button type="button" data-reserve disabled>Reservar bomba</button>
+        </div>
+      </div>
+
+      <div class="cem-row">
+        <span class="cem-step" aria-hidden="true">03</span>
+        <div>
+          <label for="cem-note">Nota para el siguiente turno</label>
+          <textarea id="cem-note" rows="2" maxlength="180">Queda agua en la cuba. No iniciar otro ciclo.</textarea>
+          <small>La tarjeta de relevo se actualiza al escribir.</small>
+        </div>
+      </div>
+
+      <div class="cem-row">
+        <span class="cem-step" aria-hidden="true">04</span>
+        <div>
+          <label for="cem-test">Prueba final tras el montaje</label>
+          <select id="cem-test" aria-describedby="cem-test-help" disabled>
+            <option value="">Pendiente de prueba</option>
+            <option value="fail">Falla · queda agua en la cuba</option>
+            <option value="pass">Superada · desagüe completo, sin fugas</option>
+          </select>
+          <small id="cem-test-help">Reserva una bomba compatible para simular el montaje y la prueba.</small>
+        </div>
+      </div>
+    </div>
+
+    <aside class="cem-board" aria-label="Seguimiento de la incidencia">
+      <div class="cem-status" role="status" aria-atomic="true">
+        <p class="cem-eyebrow">Incidencia 018 · Lavavajillas</p>
+        <h3><span class="cem-badge" data-case>Abierta</span></h3>
+        <dl class="cem-kpis">
+          <div><dt>Encaje</dt><dd data-fit>No encaja</dd></div>
+          <div><dt>Reserva</dt><dd data-booking>0 piezas</dd></div>
+          <div><dt>Prueba</dt><dd data-result>Pendiente</dd></div>
+        </dl>
+        <div class="cem-action">
+          <small data-action-label>Próxima acción</small>
+          <strong data-next>Localizar una BD-50B antes de enviar al técnico.</strong>
+          <small data-owner>Responsable: Marta · almacén</small>
+        </div>
+      </div>
+      <div class="cem-handoff">
+        <p class="cem-eyebrow">Relevo de turno</p>
+        <h3>Laura <span aria-hidden="true">→</span><span class="cem-sr"> pasa el relevo a </span> Dani</h3>
+        <p data-note>Queda agua en la cuba. No iniciar otro ciclo.</p>
+        <small data-handoff>Placa adjunta: A50-B · Sin bomba reservada</small>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="cem-platforms">
+    <h3>Qué habrá en cada plataforma</h3>
+    <ul>
+      <li><strong>Web</strong><span>Central de asistencia: revisar la avería, asignar responsable y coordinar la visita.</span></li>
+      <li><strong>Móvil</strong><span>El local adjunta fotos y deja el relevo. El técnico consulta la ficha y registra la prueba sin conexión.</span></li>
+      <li><strong>Escritorio</strong><span>Almacén y administración: gestionar reservas y conectar inventario y facturación.</span></li>
+    </ul>
+    <small>Simulación local con datos de ejemplo. No reserva stock real.</small>
+  </footer>
+</section>
+    </section>
+
+    <!-- CONCISE LAUNCH RESERVATION -->
+    <section id="beta" class="card" style="border-color:rgba(34,197,94,0.45);">
+      <div id="reservedBanner" hidden style="margin-bottom:16px;padding:14px 16px;border-radius:12px;background:rgba(34,197,94,0.14);border:1px solid rgba(34,197,94,0.45);color:#dcfce7;font-size:0.9rem;">
+        ✅ <b>¡Reserva de 1 € confirmada!</b> Te avisaremos por correo en cuanto finalice la ventana de validación.
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <span class="pill">Plan al lanzar: <s>189,00 €/mes</s> → 132,30 €/mes</span>
+        <span id="sprintCountdown" style="font-family:var(--mono);font-size:0.84rem;font-weight:700;color:#7dd3fc;">✨ Public Beta abierta · Reserva de 1 €</span>
+      </div>
+      <h2 style="margin:4px 0 8px;font-size:1.3rem;">¿Quieres que Cocina en Marcha nazca?</h2>
+      <p style="color:var(--muted);font-size:0.91rem;margin:0 0 16px;">
+        Reserva tu plaza con <b>1 € reembolsable en Stripe</b> para que despleguemos la versión completa en producción. Consulta las condiciones y descuentos en <a href="/terminos" style="color:var(--accent);">Términos</a>.
+      </p>
+      <div style="display:grid;gap:12px;max-width:680px;">
+        <label style="display:flex;gap:10px;align-items:flex-start;font-size:0.83rem;color:#cbd5e1;cursor:pointer;">
+          <input id="legalConsent" type="checkbox" style="width:auto;margin-top:3px;" />
+          <span>Acepto los <a href="/terminos" target="_blank" rel="noopener" style="color:var(--accent);">Términos</a> y la <a href="/privacidad" target="_blank" rel="noopener" style="color:var(--accent);">Política de Privacidad</a> de Lurval.</span>
+        </label>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+          <button id="reserveStripeBtn" class="btn btn-primary" type="button">Reservar lanzamiento por 1 € →</button>
+          <span id="formStatus" style="font-size:0.85rem;color:#86efac;"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="yr"></span> Cocina en Marcha · <a href="/">lurval.com</a> · <a href="/aviso-legal">Aviso Legal</a> · <a href="/privacidad">Privacidad</a> · <a href="/terminos">Términos</a> · <a href="/contacto">Contacto</a></span>
+    <span>Demo interactiva en navegador</span>
+  </footer>
+
+  <script src="/sprints-config.js?v=4"></script>
+  <script>
+    document.getElementById("yr").textContent = String(new Date().getFullYear());
+    (function initSprintReserve(projectKey, productTitle) {
+      const sp = (window.LURVAL_SPRINTS || {})[projectKey];
+      const badgeEl = document.getElementById("sprintCountdown");
+      const btnEl = document.getElementById("reserveStripeBtn");
+      const chkEl = document.getElementById("legalConsent");
+      const statusEl = document.getElementById("formStatus");
+      const okBanner = document.getElementById("reservedBanner");
+      if (okBanner && new URLSearchParams(window.location.search).get("reserved") === "1") {
+        okBanner.hidden = false;
+      }
+      function computeState() {
+        if (!sp || (sp.status === "OPEN" && !sp.deadlineIso)) {
+          return { text: "✨ Public Beta abierta · Reserva de 1 €", closed: false, cls: "" };
+        }
+        if (sp.status === "LAUNCHED") {
+          return { text: "🚀 ¡Este proyecto nace oficialmente y pasa a LIVE!", closed: false, cls: "launched" };
+        }
+        if (sp.status === "CANCELLED") {
+          return { text: "💤 Este proyecto no se lanzó — Reservas de 1 € devueltas al 100 %", closed: true, cls: "expired" };
+        }
+        const diffMs = new Date(sp.deadlineIso).getTime() - Date.now();
+        if (diffMs <= 0) {
+          return { text: "⏰ Cuenta atrás en 0 — Evaluando lanzamiento (si no nace, tu 1 € vuelve al 100 %)", closed: true, cls: "expired" };
+        }
+        const totalMins = Math.floor(diffMs / 60000);
+        const days = Math.floor(totalMins / 1440);
+        const hours = Math.floor((totalMins % 1440) / 60);
+        const mins = totalMins % 60;
+        const t = days > 0
+          ? `${days} ${days === 1 ? "día" : "días"} y ${hours} ${hours === 1 ? "hora" : "horas"}`
+          : (hours > 0 ? `${hours} ${hours === 1 ? "hora" : "horas"} y ${mins} min` : `${Math.max(1, mins)} min`);
+        return { text: `⏳ Quedan ${t} para saber si ${productTitle} nace`, closed: false, cls: "" };
+      }
+      function renderState() {
+        const st = computeState();
+        if (badgeEl) {
+          badgeEl.textContent = st.text;
+          badgeEl.style.color = st.cls === "expired" ? "#fca5a5" : (st.cls === "launched" ? "#86efac" : "#7dd3fc");
+        }
+        if (btnEl) {
+          if (st.closed) {
+            btnEl.disabled = true;
+            btnEl.textContent = "Ventana de reserva cerrada";
+            btnEl.style.opacity = "0.55";
+            btnEl.style.cursor = "not-allowed";
+          } else {
+            btnEl.disabled = false;
+            btnEl.textContent = (sp && sp.paymentLinkUrl)
+              ? "Reservar lanzamiento por 1 € (reembolsable) →"
+              : "Reservar lanzamiento por 1 € (activando pasarela Stripe...)";
+          }
+        }
+      }
+      if (btnEl) {
+        btnEl.addEventListener("click", () => {
+          const st = computeState();
+          if (st.closed) return;
+          if (chkEl && !chkEl.checked) {
+            statusEl.style.color = "#fca5a5";
+            statusEl.innerHTML = "⚠️ Marca la casilla de aceptación de términos y privacidad antes de continuar.";
+            return;
+          }
+          if (sp && sp.paymentLinkUrl) {
+            statusEl.style.color = "#86efac";
+            statusEl.innerHTML = "🔒 Abriendo pasarela segura de Stripe (retención reembolsable de 1,00 €)...";
+            window.location.href = sp.paymentLinkUrl;
+          } else {
+            statusEl.style.color = "#fde68a";
+            statusEl.innerHTML = '⏳ Pasarela Stripe en activación final. Escríbenos desde <a href="/contacto" style="color:#7dd3fc;">lurval.com/contacto</a>.';
+          }
+        });
+      }
+      renderState();
+      setInterval(renderState, 30000);
+    })("cocina-en-marcha", "Cocina en Marcha");
+  </script>
+  <script>
+    (() => {
+  const root = document.querySelector('[data-cem]');
+  if (!root) return;
+  const $ = selector => root.querySelector(selector);
+  const model = $('#cem-model'), stock = $('#cem-stock'), test = $('#cem-test');
+  const note = $('#cem-note'), reserve = $('[data-reserve]');
+  let reserved = false;
+  const put = (key, text) => {
+    const el = $(`[data-${key}]`);
+    if (el.textContent !== text) el.textContent = text;
+  };
+  function render() {
+    const suffix = model.value;
+    const piece = `BD-50${suffix}`;
+    const fits = stock.value === suffix;
+    const closed = reserved && test.value === 'pass';
+    const failed = reserved && test.value === 'fail';
+    reserve.disabled = !fits;
+    reserve.textContent = reserved ? 'Liberar reserva' : 'Reservar bomba';
+    test.disabled = !reserved;
+    $('#cem-test-help').textContent = reserved
+      ? 'Simula el resultado después de montar la bomba.'
+      : 'Reserva una bomba compatible para simular el montaje y la prueba.';
+    put('plate', `Aqua 50 · A50-${suffix}`);
+    put('case', closed ? 'Cerrada' : 'Abierta');
+    put('fit', fits ? 'Compatible' : stock.value ? 'No encaja' : 'Sin stock');
+    put('booking', reserved ? '1 pieza' : '0 piezas');
+    put('result', closed ? 'Superada' : failed ? 'Fallida' : 'Pendiente');
+    $('[data-case]').classList.toggle('is-closed', closed);
+    [['fit', fits], ['booking', reserved], ['result', closed]].forEach(([key, ok]) => {
+      $(`[data-${key}]`).classList.toggle('is-ok', ok);
+    });
+    put('action-label', closed ? 'Cierre verificado' : 'Próxima acción');
+    put('next', closed ? 'Desagüe completo, sin fugas. Dani ya puede avisar a cocina.'
+      : failed ? 'Revisar el desagüe y repetir la prueba. No dar el equipo por reparado.'
+      : reserved ? `Llevar la ${piece}, montarla y comprobar el desagüe.`
+      : fits ? `Reservar la ${piece} antes de la salida.`
+      : `Localizar una ${piece} antes de enviar al técnico.`);
+    put('owner', closed || reserved ? 'Responsable: Iván · técnico'
+      : fits ? 'Responsable: Nuria · central de asistencia' : 'Responsable: Marta · almacén');
+    put('handoff', `Placa adjunta: A50-${suffix} · ${reserved ? `${piece} reservada` : 'Sin bomba reservada'}`);
+  }
+  [model, stock].forEach(el => el.addEventListener('change', () => {
+    reserved = false;
+    test.value = '';
+    render();
+  }));
+  reserve.addEventListener('click', () => {
+    if (stock.value !== model.value) return;
+    reserved = !reserved;
+    test.value = '';
+    render();
+  });
+  test.addEventListener('change', render);
+  const updateNote = () => put('note', note.value.trim() || 'Sin nota para el siguiente turno.');
+  note.addEventListener('input', updateNote);
+  updateNote();
+  render();
+})();
+  </script>
+</body>
+</html>
