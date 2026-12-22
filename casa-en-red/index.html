@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CasaEnRed by Lurval — Public Beta Interactiva</title>
+  <meta name="description" content="Que ningún cambio importante se pierda en el relevo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg?v=7" />
+  <link rel="stylesheet" href="/header.css?v=3" />
+  <style>
+    @view-transition { navigation: auto; }
+    :root {
+      --bg: #050816; --card: rgba(15,23,42,0.78); --border: rgba(148,163,184,0.2);
+      --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --accent2: #22c55e;
+      --mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: 'Inter', system-ui, sans-serif; color: var(--text);
+      background: radial-gradient(circle at 12% 10%, rgba(56,189,248,0.14), transparent 38%),
+                  radial-gradient(circle at 88% 18%, rgba(99,102,241,0.14), transparent 42%), var(--bg);
+      min-height: 100vh; line-height: 1.55; overflow-x: hidden;
+    }
+    #demo svg { max-width: 100%; max-height: 220px; }
+    #demo img { max-width: 100%; height: auto; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+    header {
+      position: sticky; top: 0; z-index: 40; backdrop-filter: blur(14px);
+      background: rgba(5,8,22,0.82); border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 800; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+      font-family: var(--mono); font-size: 0.74rem; font-weight: 600;
+      background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.35); color: #7dd3fc;
+    }
+    .hero { padding: 48px 0 26px; }
+    .hero h1 { margin: 14px 0 12px; font-size: clamp(1.9rem, 3.8vw, 2.9rem); line-height: 1.12; letter-spacing: -0.02em; }
+    .grad { background: linear-gradient(135deg, #38bdf8, #818cf8, #22c55e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { color: #cbd5e1; max-width: 70ch; font-size: 1.02rem; margin: 0 0 20px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 24px; margin-bottom: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 11px; font-weight: 700; font-size: 0.92rem;
+      border: 0; cursor: pointer; text-decoration: none; transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-primary { background: linear-gradient(135deg, #22c55e, #0ea5e9); color: #04131c; }
+    .btn-ghost { background: rgba(15,23,42,0.85); color: var(--text); border: 1px solid var(--border); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    input, select, textarea {
+      width: 100%; background: rgba(2,6,23,0.8); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-family: inherit;
+    }
+    footer {
+      padding: 28px 0 42px; color: var(--muted); font-size: 0.82rem;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      border-top: 1px solid var(--border); margin-top: 30px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    #cer-demo{
+  color-scheme:dark; --ink:#f1f5f9; --muted:#aebed3; --sky:#38bdf8; --green:#22c55e; --line:#ffffff24;
+  max-width:54rem; margin:auto; padding:clamp(1rem,4vw,2.75rem); color:var(--ink);
+  background:radial-gradient(ellipse at 95% 0%,#16334e,transparent 53%),#050816;
+  border:1px solid var(--line); border-radius:1.5rem; font:1rem/1.5 system-ui,sans-serif;
+}
+#cer-demo *{box-sizing:border-box}
+#cer-demo :is(h2,h3,h4,p,dl,dd,blockquote){margin:0}
+#cer-demo h2{font-size:clamp(1.85rem,5vw,3.25rem); line-height:1.08; max-width:22ch; letter-spacing:-.045em}
+#cer-demo h3{font-size:1.3rem; line-height:1.2}
+#cer-demo h4{font-size:1rem}
+#cer-demo .cer-kicker{display:flex; align-items:center; gap:.55rem; margin-bottom:.55rem; color:var(--sky); font-size:.8rem; font-weight:750; letter-spacing:.04em}
+#cer-demo .cer-kicker span{width:.55rem; height:.55rem; border-radius:50%; background:var(--green); box-shadow:0 0 12px #22c55e80}
+#cer-demo .cer-problem{margin-top:.85rem; max-width:62ch; color:#d5e1f1}
+#cer-demo blockquote{margin-top:.9rem; padding:.55rem .85rem; border-left:2px solid var(--sky); color:var(--muted); background:#38bdf80b}
+#cer-demo .cer-board,#cer-demo .cer-platforms{
+  margin-top:1.25rem; padding:clamp(.85rem,3vw,1.3rem); border:1px solid var(--line);
+  border-radius:1.15rem; background:#0f172ac9; backdrop-filter:blur(14px); box-shadow:0 14px 35px #0004;
+}
+#cer-demo .cer-board-head,#cer-demo .cer-row-head{display:flex; align-items:flex-start; justify-content:space-between; gap:.5rem; flex-wrap:wrap}
+#cer-demo .cer-board-head h3+p{margin-top:.3rem}
+#cer-demo .cer-board-head h3+p,#cer-demo .cer-guide,#cer-demo .cer-local,#cer-demo .cer-seen,#cer-demo .cer-alert p,#cer-demo .cer-platform-copy{color:var(--muted); font-size:.88rem}
+#cer-demo .cer-guide{margin-top:.8rem}
+#cer-demo .cer-pill,#cer-demo .cer-status{padding:.22rem .6rem; border:1px solid var(--line); border-radius:99px; font-size:.75rem; font-weight:700}
+#cer-demo .cer-pill{color:var(--muted)}
+#cer-demo .cer-kpis{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.45rem; margin:.9rem 0}
+#cer-demo .cer-kpis div{display:flex; flex-direction:column-reverse; justify-content:flex-end; padding:.55rem; border:1px solid var(--line); border-radius:.75rem; background:#05081699}
+#cer-demo .cer-kpis dt{font-size:.75rem; color:var(--muted); overflow-wrap:anywhere}
+#cer-demo .cer-kpis dd{font-size:1.65rem; line-height:1.15; font-weight:760; color:var(--sky); font-variant-numeric:tabular-nums}
+#cer-demo .cer-kpis div:last-child dd{color:var(--green)}
+#cer-demo .cer-list{display:grid; gap:.55rem}
+#cer-demo .cer-row{padding:.75rem; border:1px solid var(--line); border-radius:.85rem; background:#05081670}
+#cer-demo .cer-status{color:#fde68a; background:#f59e0b15}
+#cer-demo .cer-row[data-state="seen"] .cer-status{color:#7dd3fc; background:#38bdf815}
+#cer-demo .cer-row[data-state="confirmed"] .cer-status{color:#86efac; background:#22c55e15}
+#cer-demo .cer-edit{display:grid; gap:.2rem; margin:.45rem 0; font-size:.78rem; color:var(--muted)}
+#cer-demo input[type="text"]{width:100%; min-width:0; color:var(--ink); background:#050816; border:1px solid var(--line); border-radius:.5rem; padding:.5rem .6rem; font:inherit; font-size:1rem}
+#cer-demo .cer-next{font-size:.88rem}
+#cer-demo .cer-actions,#cer-demo .cer-switch{display:flex; flex-wrap:wrap; gap:.35rem .85rem; margin-top:.45rem}
+#cer-demo .cer-actions label,#cer-demo .cer-alert label{display:inline-flex; align-items:center; gap:.35rem; min-height:2rem; font-size:.83rem; cursor:pointer}
+#cer-demo input[type="checkbox"]{accent-color:var(--sky); width:1rem; height:1rem; margin:0; flex:none}
+#cer-demo .cer-alert{margin-top:.8rem; padding:.55rem .75rem; border:1px solid #38bdf84d; border-radius:.75rem; background:#38bdf80c}
+#cer-demo .cer-local{margin-top:.55rem}
+#cer-demo .cer-switch{gap:.4rem; margin:.65rem 0 .55rem}
+#cer-demo button{font:inherit; font-size:.85rem; min-height:2.3rem; color:var(--muted); background:#050816; border:1px solid var(--line); border-radius:.6rem; padding:.35rem .7rem; cursor:pointer}
+#cer-demo button[aria-pressed="true"]{color:#e0f2fe; border-color:var(--sky); background:#38bdf825}
+#cer-demo :is(input,button):focus-visible{outline:2px solid var(--sky); outline-offset:3px}
+#cer-demo .cer-sr{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+  </style>
+</head>
+<body>
+  <header class="lurval-nav-wrap">
+    <nav class="lurval-nav">
+      <a class="lurval-brand" href="/">
+        <img class="lurval-brand-logo" src="/logo.svg?v=7" alt="Lurval logo" width="34" height="34" />
+        <span>lurval<span class="lurval-brand-dot">.com/casa-en-red</span></span>
+      </a>
+      <div class="lurval-nav-links">
+        <a href="/me">Sobre mí</a>
+        <a href="/aviso-legal">Aviso Legal</a>
+        <a href="/privacidad">Privacidad</a>
+        <a href="/terminos">Términos</a>
+        <a href="/contacto">Contacto</a>
+      </div>
+      <div class="lurval-nav-actions">
+        <a class="lurval-btn-linkedin" href="https://www.linkedin.com/in/afsanroman" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <button class="lurval-btn-reserve-nav" type="button" onclick="document.getElementById('beta').scrollIntoView({behavior:'smooth'})">Reservar</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="text-align:center;max-width:840px;margin:0 auto;">
+      <h1 style="margin:0 0 12px;">CasaEnRed<br /><span class="grad">Que ningún cambio importante se pierda en el relevo.</span></h1>
+      <p class="lead" style="margin:0 auto;">Plan compartido de cuidados, relevos con confirmación, registro rápido de cambios y avisos configurables para que la persona adecuada actúe a tiempo.</p>
+    </section>
+
+    <!-- INTERACTIVE VISUAL DEMO -->
+    <section id="demo" class="card" style="border-color:rgba(56,189,248,0.38);">
+      <section id="cer-demo" lang="es" aria-labelledby="cer-title">
+  <header class="cer-intro">
+    <p class="cer-kicker"><span aria-hidden="true"></span> CasaEnRed · Beta pública</p>
+    <h2 id="cer-title">Que ningún cambio importante se pierda en el relevo.</h2>
+    <p class="cer-problem">Familias y cuidadores pierden señales de deterioro cuando cada turno cree que otra persona ya avisó.</p>
+    <blockquote>«Hoy mamá comió poco». Se comentó al cambiar de turno, pero nadie lo anotó. Su hija no se enteró hasta días después.</blockquote>
+  </header>
+
+  <div class="cer-board">
+    <header class="cer-board-head">
+      <div>
+        <p class="cer-kicker">Plan compartido de Carmen</p>
+        <h3>Relevo de hoy</h3>
+        <p>Turno de mañana: Marta <span aria-hidden="true">→</span> Turno de tarde: Lucía</p>
+      </div>
+      <span class="cer-pill">Caso ficticio</span>
+    </header>
+    <p class="cer-guide">Ponte en el lugar de Lucía: edita un cambio, márcalo como visto y confirma que te haces cargo del seguimiento.</p>
+
+    <dl class="cer-kpis" aria-label="Resumen del relevo">
+      <div><dt>Por confirmar</dt><dd data-count="pending">2</dd></div>
+      <div><dt>Vistos por Lucía</dt><dd data-count="seen">1</dd></div>
+      <div><dt>Confirmados</dt><dd data-count="confirmed">1</dd></div>
+    </dl>
+
+    <div class="cer-list"></div>
+    <template class="cer-template">
+      <article class="cer-row">
+        <div class="cer-row-head">
+          <h4></h4>
+          <span class="cer-status"></span>
+        </div>
+        <label class="cer-edit"><span></span><input type="text" maxlength="140"></label>
+        <p class="cer-next"></p>
+        <p class="cer-seen"></p>
+        <div class="cer-actions">
+          <label><input type="checkbox" data-action="seen"> Visto por Lucía</label>
+          <label><input type="checkbox" data-action="confirmed"> Seguimiento confirmado</label>
+        </div>
+      </article>
+    </template>
+
+    <aside class="cer-alert" aria-label="Aviso simulado">
+      <label><input type="checkbox" class="cer-alert-toggle" checked> Avisar a Elena, la coordinadora</label>
+      <p class="cer-alert-text"></p>
+    </aside>
+    <p class="cer-local">Los cambios se quedan en esta página. No se envía ningún aviso real.</p>
+    <p class="cer-sr" role="status" aria-atomic="true"></p>
+  </div>
+
+  <section class="cer-platforms" aria-labelledby="cer-platform-title">
+    <h3 id="cer-platform-title">Qué podrás hacer en cada plataforma</h3>
+    <div class="cer-switch" role="group" aria-label="Elegir plataforma">
+      <button type="button" data-platform="web" aria-pressed="true">Web</button>
+      <button type="button" data-platform="mobile" aria-pressed="false">Móvil</button>
+      <button type="button" data-platform="desktop" aria-pressed="false">Escritorio</button>
+    </div>
+    <p class="cer-platform-copy" aria-live="polite">Consulta el plan de cuidados en familia y revisa quién ha visto y confirmado cada cambio.</p>
+  </section>
+</section>
+    </section>
+
+    <!-- CONCISE LAUNCH RESERVATION -->
+    <section id="beta" class="card" style="border-color:rgba(34,197,94,0.45);">
+      <div id="reservedBanner" hidden style="margin-bottom:16px;padding:14px 16px;border-radius:12px;background:rgba(34,197,94,0.14);border:1px solid rgba(34,197,94,0.45);color:#dcfce7;font-size:0.9rem;">
+        ✅ <b>¡Reserva de 1 € confirmada!</b> Te avisaremos por correo en cuanto finalice la ventana de validación.
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <span class="pill">Plan al lanzar: <s>149,00 €/mes</s> → 104,30 €/mes</span>
+        <span id="sprintCountdown" style="font-family:var(--mono);font-size:0.84rem;font-weight:700;color:#7dd3fc;">✨ Public Beta abierta · Reserva de 1 €</span>
+      </div>
+      <h2 style="margin:4px 0 8px;font-size:1.3rem;">¿Quieres que CasaEnRed nazca?</h2>
+      <p style="color:var(--muted);font-size:0.91rem;margin:0 0 16px;">
+        Reserva tu plaza con <b>1 € reembolsable en Stripe</b> para que despleguemos la versión completa en producción. Consulta las condiciones y descuentos en <a href="/terminos" style="color:var(--accent);">Términos</a>.
+      </p>
+      <div style="display:grid;gap:12px;max-width:680px;">
+        <label style="display:flex;gap:10px;align-items:flex-start;font-size:0.83rem;color:#cbd5e1;cursor:pointer;">
+          <input id="legalConsent" type="checkbox" style="width:auto;margin-top:3px;" />
+          <span>Acepto los <a href="/terminos" target="_blank" rel="noopener" style="color:var(--accent);">Términos</a> y la <a href="/privacidad" target="_blank" rel="noopener" style="color:var(--accent);">Política de Privacidad</a> de Lurval.</span>
+        </label>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+          <button id="reserveStripeBtn" class="btn btn-primary" type="button">Reservar lanzamiento por 1 € →</button>
+          <span id="formStatus" style="font-size:0.85rem;color:#86efac;"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="yr"></span> CasaEnRed · <a href="/">lurval.com</a> · <a href="/aviso-legal">Aviso Legal</a> · <a href="/privacidad">Privacidad</a> · <a href="/terminos">Términos</a> · <a href="/contacto">Contacto</a></span>
+    <span>Demo interactiva en navegador</span>
+  </footer>
+
+  <script src="/sprints-config.js?v=4"></script>
+  <script>
+    document.getElementById("yr").textContent = String(new Date().getFullYear());
+    (function initSprintReserve(projectKey, productTitle) {
+      const sp = (window.LURVAL_SPRINTS || {})[projectKey];
+      const badgeEl = document.getElementById("sprintCountdown");
+      const btnEl = document.getElementById("reserveStripeBtn");
+      const chkEl = document.getElementById("legalConsent");
+      const statusEl = document.getElementById("formStatus");
+      const okBanner = document.getElementById("reservedBanner");
+      if (okBanner && new URLSearchParams(window.location.search).get("reserved") === "1") {
+        okBanner.hidden = false;
+      }
+      function computeState() {
+        if (!sp || (sp.status === "OPEN" && !sp.deadlineIso)) {
+          return { text: "✨ Public Beta abierta · Reserva de 1 €", closed: false, cls: "" };
+        }
+        if (sp.status === "LAUNCHED") {
+          return { text: "🚀 ¡Este proyecto nace oficialmente y pasa a LIVE!", closed: false, cls: "launched" };
+        }
+        if (sp.status === "CANCELLED") {
+          return { text: "💤 Este proyecto no se lanzó — Reservas de 1 € devueltas al 100 %", closed: true, cls: "expired" };
+        }
+        const diffMs = new Date(sp.deadlineIso).getTime() - Date.now();
+        if (diffMs <= 0) {
+          return { text: "⏰ Cuenta atrás en 0 — Evaluando lanzamiento (si no nace, tu 1 € vuelve al 100 %)", closed: true, cls: "expired" };
+        }
+        const totalMins = Math.floor(diffMs / 60000);
+        const days = Math.floor(totalMins / 1440);
+        const hours = Math.floor((totalMins % 1440) / 60);
+        const mins = totalMins % 60;
+        const t = days > 0
+          ? `${days} ${days === 1 ? "día" : "días"} y ${hours} ${hours === 1 ? "hora" : "horas"}`
+          : (hours > 0 ? `${hours} ${hours === 1 ? "hora" : "horas"} y ${mins} min` : `${Math.max(1, mins)} min`);
+        return { text: `⏳ Quedan ${t} para saber si ${productTitle} nace`, closed: false, cls: "" };
+      }
+      function renderState() {
+        const st = computeState();
+        if (badgeEl) {
+          badgeEl.textContent = st.text;
+          badgeEl.style.color = st.cls === "expired" ? "#fca5a5" : (st.cls === "launched" ? "#86efac" : "#7dd3fc");
+        }
+        if (btnEl) {
+          if (st.closed) {
+            btnEl.disabled = true;
+            btnEl.textContent = "Ventana de reserva cerrada";
+            btnEl.style.opacity = "0.55";
+            btnEl.style.cursor = "not-allowed";
+          } else {
+            btnEl.disabled = false;
+            btnEl.textContent = (sp && sp.paymentLinkUrl)
+              ? "Reservar lanzamiento por 1 € (reembolsable) →"
+              : "Reservar lanzamiento por 1 € (activando pasarela Stripe...)";
+          }
+        }
+      }
+      if (btnEl) {
+        btnEl.addEventListener("click", () => {
+          const st = computeState();
+          if (st.closed) return;
+          if (chkEl && !chkEl.checked) {
+            statusEl.style.color = "#fca5a5";
+            statusEl.innerHTML = "⚠️ Marca la casilla de aceptación de términos y privacidad antes de continuar.";
+            return;
+          }
+          if (sp && sp.paymentLinkUrl) {
+            statusEl.style.color = "#86efac";
+            statusEl.innerHTML = "🔒 Abriendo pasarela segura de Stripe (retención reembolsable de 1,00 €)...";
+            window.location.href = sp.paymentLinkUrl;
+          } else {
+            statusEl.style.color = "#fde68a";
+            statusEl.innerHTML = '⏳ Pasarela Stripe en activación final. Escríbenos desde <a href="/contacto" style="color:#7dd3fc;">lurval.com/contacto</a>.';
+          }
+        });
+      }
+      renderState();
+      setInterval(renderState, 30000);
+    })("casa-en-red", "CasaEnRed");
+  </script>
+  <script>
+    (() => {
+  const root = document.querySelector('#cer-demo');
+  if (!root) return;
+  const $ = (selector, scope = root) => scope.querySelector(selector);
+  const list = $('.cer-list');
+  const template = $('.cer-template');
+  const alerts = $('.cer-alert-toggle');
+  const samples = [
+    {
+      title: 'Alimentación', note: 'Carmen comió menos de la mitad.',
+      next: 'Registrar cómo cena Carmen.', notified: ['Marta', 'Elena'],
+      seen: false, confirmed: false, alert: true
+    },
+    {
+      title: 'Descanso', note: 'Carmen se despertó dos veces durante la siesta.',
+      next: 'Anotar si vuelve a despertarse durante el descanso.', notified: ['Marta'],
+      seen: false, confirmed: false
+    },
+    {
+      title: 'Visita familiar', note: 'Ana, su hija, llegará a las 18:00.',
+      next: 'Dejar anotada la llegada de Ana.', notified: ['Marta', 'Ana'],
+      seen: true, confirmed: true
+    }
+  ];
+
+  function updateSummary(announce = false) {
+    const confirmed = samples.filter(item => item.confirmed).length;
+    const seen = samples.filter(item => item.seen).length;
+    const pending = samples.length - confirmed;
+    $("[data-count='pending']").textContent = pending;
+    $("[data-count='seen']").textContent = seen;
+    $("[data-count='confirmed']").textContent = confirmed;
+    const alertItem = samples.find(item => item.alert && !item.confirmed);
+    const message = !alerts.checked ? 'Aviso desactivado.'
+      : alertItem ? `Aviso previsto al cierre del relevo si sigue sin confirmarse: «${alertItem.note.trim() || alertItem.title}».`
+      : 'No hay aviso pendiente: Lucía ya confirmó el seguimiento de alimentación.';
+    $('.cer-alert-text').textContent = message;
+    if (announce) {
+      $('.cer-sr').textContent = `Relevo: ${pending} por confirmar, ${seen} vistos, ${confirmed} confirmados. ${message}`;
+    }
+  }
+
+  samples.forEach(item => {
+    const row = template.content.firstElementChild.cloneNode(true);
+    const note = $('input[type="text"]', row);
+    const seen = $('[data-action="seen"]', row);
+    const confirmed = $('[data-action="confirmed"]', row);
+    $('h4', row).textContent = item.title;
+    $('.cer-edit span', row).textContent = `Editar nota de ${item.title.toLowerCase()}`;
+    $('.cer-next', row).textContent = `Siguiente paso: ${item.next}`;
+    note.value = item.note;
+    seen.setAttribute('aria-label', `${item.title}: visto por Lucía`);
+    confirmed.setAttribute('aria-label', `${item.title}: seguimiento confirmado por Lucía`);
+
+    function updateRow() {
+      seen.checked = item.seen;
+      confirmed.checked = item.confirmed;
+      row.dataset.state = item.confirmed ? 'confirmed' : item.seen ? 'seen' : 'pending';
+      $('.cer-status', row).textContent = item.confirmed ? 'Confirmado' : item.seen ? 'Visto · falta confirmar' : 'Por revisar';
+      const viewers = item.seen ? [...item.notified, 'Lucía'] : item.notified;
+      $('.cer-seen', row).textContent = `Lo vieron: ${viewers.join(', ')}.`;
+    }
+
+    note.addEventListener('input', () => {
+      item.note = note.value;
+      updateSummary();
+    });
+    seen.addEventListener('change', () => {
+      item.seen = seen.checked;
+      if (!item.seen) item.confirmed = false;
+      updateRow();
+      updateSummary(true);
+    });
+    confirmed.addEventListener('change', () => {
+      item.confirmed = confirmed.checked;
+      if (item.confirmed) item.seen = true;
+      updateRow();
+      updateSummary(true);
+    });
+    updateRow();
+    list.append(row);
+  });
+
+  alerts.addEventListener('change', () => updateSummary(true));
+  updateSummary();
+
+  const previews = {
+    web: 'Consulta el plan de cuidados en familia y revisa quién ha visto y confirmado cada cambio.',
+    mobile: 'Registra cambios durante la visita, incluso sin conexión. Se sincronizarán cuando recuperes la señal.',
+    desktop: 'Coordina los relevos del equipo y revisa qué seguimientos y avisos quedan pendientes.'
+  };
+  const buttons = root.querySelectorAll('[data-platform]');
+  buttons.forEach(button => button.addEventListener('click', () => {
+    buttons.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+    $('.cer-platform-copy').textContent = previews[button.dataset.platform];
+  }));
+})();
+  </script>
+</body>
+</html>
