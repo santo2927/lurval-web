@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Puente by Lurval — Public Beta Interactiva</title>
+  <meta name="description" content="El día de quien quieres, sin vigilarle" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg?v=7" />
+  <link rel="stylesheet" href="/header.css?v=3" />
+  <style>
+    @view-transition { navigation: auto; }
+    :root {
+      --bg: #050816; --card: rgba(15,23,42,0.78); --border: rgba(148,163,184,0.2);
+      --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --accent2: #22c55e;
+      --mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: 'Inter', system-ui, sans-serif; color: var(--text);
+      background: radial-gradient(circle at 12% 10%, rgba(56,189,248,0.14), transparent 38%),
+                  radial-gradient(circle at 88% 18%, rgba(99,102,241,0.14), transparent 42%), var(--bg);
+      min-height: 100vh; line-height: 1.55; overflow-x: hidden;
+    }
+    #demo svg { max-width: 100%; max-height: 220px; }
+    #demo img { max-width: 100%; height: auto; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+    header {
+      position: sticky; top: 0; z-index: 40; backdrop-filter: blur(14px);
+      background: rgba(5,8,22,0.82); border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 800; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+      font-family: var(--mono); font-size: 0.74rem; font-weight: 600;
+      background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.35); color: #7dd3fc;
+    }
+    .hero { padding: 48px 0 26px; }
+    .hero h1 { margin: 14px 0 12px; font-size: clamp(1.9rem, 3.8vw, 2.9rem); line-height: 1.12; letter-spacing: -0.02em; }
+    .grad { background: linear-gradient(135deg, #38bdf8, #818cf8, #22c55e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { color: #cbd5e1; max-width: 70ch; font-size: 1.02rem; margin: 0 0 20px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 24px; margin-bottom: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 11px; font-weight: 700; font-size: 0.92rem;
+      border: 0; cursor: pointer; text-decoration: none; transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-primary { background: linear-gradient(135deg, #22c55e, #0ea5e9); color: #04131c; }
+    .btn-ghost { background: rgba(15,23,42,0.85); color: var(--text); border: 1px solid var(--border); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    input, select, textarea {
+      width: 100%; background: rgba(2,6,23,0.8); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-family: inherit;
+    }
+    footer {
+      padding: 28px 0 42px; color: var(--muted); font-size: 0.82rem;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      border-top: 1px solid var(--border); margin-top: 30px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    #puente-demo {
+  --sky:#38bdf8; --green:#22c55e; --muted:#b0bfd4; --edge:rgba(148,190,232,.2);
+  box-sizing:border-box; max-width:920px; margin-inline:auto; padding:clamp(18px,4vw,44px);
+  color:#f1f5ff; color-scheme:dark; border:1px solid var(--edge); border-radius:28px;
+  background:radial-gradient(ellipse at 95% 0%,#12324c 0%,transparent 53%),#050816;
+  font:400 1rem/1.5 system-ui,sans-serif;
+}
+#puente-demo *, #puente-demo *::before, #puente-demo *::after { box-sizing:border-box; }
+#puente-demo :is(h2,h3,p,dl,dd,ol) { margin:0; }
+#puente-demo :is(button,select) { font:inherit; color:inherit; }
+#puente-demo button { cursor:pointer; }
+#puente-demo :is(button,select):focus-visible { outline:2px solid #7dd3fc; outline-offset:4px; }
+#puente-demo .pd-eyebrow { display:flex; align-items:center; gap:10px; font-weight:750; }
+#puente-demo .pd-logo, #puente-demo .pd-avatar {
+  display:grid; place-items:center; width:40px; height:40px; flex:none;
+  border:1px solid #38bdf855; border-radius:13px; background:#38bdf81a; color:#7dd3fc;
+}
+#puente-demo .pd-beta { border:1px solid var(--edge); border-radius:99px; padding:2px 9px; color:var(--muted); font-size:.75rem; }
+#puente-demo h2 { font-size:clamp(1.95rem,5.5vw,3.65rem); line-height:1.04; letter-spacing:-.045em; margin-block:20px 14px; }
+#puente-demo .pd-problem { max-width:60ch; font-weight:650; }
+#puente-demo .pd-scene { max-width:68ch; margin-top:7px; color:var(--muted); }
+#puente-demo .pd-board {
+  margin-block:24px 20px; padding:clamp(12px,3vw,24px); border:1px solid var(--edge); border-radius:22px;
+  background:linear-gradient(135deg,#17263bd9,#0f172ae8); backdrop-filter:blur(12px);
+  box-shadow:0 16px 45px #0005,inset 0 1px 0 #ffffff0d;
+}
+#puente-demo .pd-board-head, #puente-demo .pd-person, #puente-demo .pd-kpis { display:flex; align-items:center; gap:12px; }
+#puente-demo .pd-board-head { justify-content:space-between; flex-wrap:wrap; }
+#puente-demo h3 { font-size:1.06rem; }
+#puente-demo .pd-kicker { color:#a6cbe0; font-size:.7rem; font-weight:750; letter-spacing:.08em; text-transform:uppercase; }
+#puente-demo .pd-kpis div { padding:5px 10px; border:1px solid var(--edge); border-radius:11px; background:#05081666; }
+#puente-demo .pd-kpis dt { color:var(--muted); font-size:.72rem; }
+#puente-demo .pd-kpis dd { color:#7dd3fc; font-size:1.2rem; font-weight:750; font-variant-numeric:tabular-nums; }
+#puente-demo .pd-hint { margin-top:16px; color:var(--muted); font-size:.9rem; }
+#puente-demo .pd-track {
+  position:relative; isolation:isolate; display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+  padding:0; margin:14px 0; list-style:none;
+}
+#puente-demo .pd-track::before {
+  content:""; position:absolute; z-index:-1; inset:27px 12.5% auto; height:2px;
+  background:linear-gradient(90deg,var(--sky),var(--green),#65758e);
+}
+#puente-demo .pd-signal {
+  display:grid; justify-items:center; align-content:start; gap:2px; width:100%; height:100%;
+  padding:8px 2px; border:1px solid transparent; border-radius:13px; background:none; text-align:center;
+}
+#puente-demo .pd-signal:hover, #puente-demo .pd-signal[aria-pressed="true"] { background:#38bdf810; border-color:#38bdf850; }
+#puente-demo .pd-dot {
+  display:grid; place-items:center; width:37px; height:37px; margin-bottom:3px; border-radius:50%;
+  background:#0f172a; border:1px solid currentColor; color:#7dd3fc; font-weight:700;
+}
+#puente-demo [data-kind="usual"] .pd-dot { color:#86efac; }
+#puente-demo [data-kind="private"] .pd-dot { color:#a0aec3; border-style:dashed; }
+#puente-demo .pd-signal[aria-pressed="true"] .pd-dot { box-shadow:0 0 0 4px #38bdf822,0 0 18px #38bdf84d; }
+#puente-demo .pd-name { font-size:.85rem; font-weight:750; }
+#puente-demo .pd-time, #puente-demo .pd-status { color:var(--muted); font-size:.7rem; }
+#puente-demo .pd-detail {
+  display:grid; grid-template-columns:1fr 1fr; gap:14px; padding:14px; border:1px solid var(--edge);
+  border-radius:15px; background:#05081699;
+}
+#puente-demo .pd-editor label { display:block; margin:5px 0; font-size:.82rem; }
+#puente-demo select { width:100%; min-height:42px; border:1px solid #526b86; border-radius:9px; padding:6px; background:#0f172a; font-size:.85rem; }
+#puente-demo .pd-preview { align-self:stretch; padding:10px 12px; border-radius:10px; background:#38bdf810; }
+#puente-demo .pd-preview p + p { margin-top:4px; font-size:.9rem; }
+#puente-demo .pd-privacy { margin-top:12px; color:var(--muted); font-size:.8rem; }
+#puente-demo .pd-privacy span { color:#86efac; margin-right:4px; }
+#puente-demo .pd-platform-buttons { display:flex; flex-wrap:wrap; gap:8px; margin-block:8px; }
+#puente-demo .pd-platform button { min-height:44px; border:1px solid var(--edge); border-radius:99px; padding:4px 13px; background:#0f172a; font-size:.85rem; }
+#puente-demo .pd-platform button:hover, #puente-demo .pd-platform button[aria-pressed="true"] { color:#a5e4ff; border-color:#38bdf899; background:#38bdf81a; }
+#puente-demo .pd-platform p { color:var(--muted); font-size:.9rem; }
+@media (max-width:530px) {
+  #puente-demo .pd-detail { grid-template-columns:1fr; }
+}
+  </style>
+</head>
+<body>
+  <header class="lurval-nav-wrap">
+    <nav class="lurval-nav">
+      <a class="lurval-brand" href="/">
+        <img class="lurval-brand-logo" src="/logo.svg?v=7" alt="Lurval logo" width="34" height="34" />
+        <span>lurval<span class="lurval-brand-dot">.com/puente-1225</span></span>
+      </a>
+      <div class="lurval-nav-links">
+        <a href="/me">Sobre mí</a>
+        <a href="/aviso-legal">Aviso Legal</a>
+        <a href="/privacidad">Privacidad</a>
+        <a href="/terminos">Términos</a>
+        <a href="/contacto">Contacto</a>
+      </div>
+      <div class="lurval-nav-actions">
+        <a class="lurval-btn-linkedin" href="https://www.linkedin.com/in/afsanroman" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <button class="lurval-btn-reserve-nav" type="button" onclick="document.getElementById('beta').scrollIntoView({behavior:'smooth'})">Reservar</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="text-align:center;max-width:840px;margin:0 auto;">
+      <h1 style="margin:0 0 12px;">Puente<br /><span class="grad">El día de quien quieres, sin vigilarle</span></h1>
+      <p class="lead" style="margin:0 auto;">Un mapa vivo del día que cada persona decide compartir, con señales suaves cuando algo cambia.</p>
+    </section>
+
+    <!-- INTERACTIVE VISUAL DEMO -->
+    <section id="demo" class="card" style="border-color:rgba(56,189,248,0.38);">
+      <section id="puente-demo" aria-labelledby="puente-title">
+  <header class="pd-intro">
+    <p class="pd-eyebrow"><span class="pd-logo" aria-hidden="true">↔</span> Puente <span class="pd-beta">Beta pública</span></p>
+    <h2 id="puente-title">El día de quien quieres,<br> sin vigilarle</h2>
+    <p class="pd-problem">Dos personas que se cuidan a distancia no saben cómo está la otra hasta que es tarde.</p>
+    <p class="pd-scene">Elena le dice a su hijo que todo va bien. Dos semanas después, él se entera de que ella ha dejado de salir. Con Puente, Elena puede contarle que su rutina ha cambiado, sin tener que compartir todo su día.</p>
+  </header>
+
+  <div class="pd-board">
+    <header class="pd-board-head">
+      <div class="pd-person">
+        <span class="pd-avatar" aria-hidden="true">E</span>
+        <div><p class="pd-kicker">Día de ejemplo</p><h3>El día de Elena</h3></div>
+      </div>
+      <dl class="pd-kpis" aria-live="polite" aria-atomic="true">
+        <div><dt>Compartidas</dt><dd data-shared>3 de 4</dd></div>
+        <div><dt>Cambios contados</dt><dd data-changes>1</dd></div>
+      </dl>
+    </header>
+
+    <p class="pd-hint">Toca un momento y prueba a cambiar lo que Elena comparte.</p>
+    <ol class="pd-track" aria-label="Momentos del día" data-track></ol>
+
+    <div class="pd-detail" data-detail>
+      <div class="pd-editor">
+        <p class="pd-kicker" data-current></p>
+        <label for="pd-state">Lo que Elena decide compartir</label>
+        <select id="pd-state">
+          <option value="usual">Comparte: como de costumbre</option>
+          <option value="change">Comparte: hoy fue distinto</option>
+          <option value="private">No compartir este momento</option>
+        </select>
+      </div>
+      <div class="pd-preview" aria-live="polite" aria-atomic="true">
+        <p class="pd-kicker" data-preview-label></p>
+        <p data-preview-text></p>
+      </div>
+    </div>
+    <p class="pd-privacy"><span aria-hidden="true">○</span> Si Elena no comparte algo, su familia no recibe ningún aviso.</p>
+  </div>
+
+  <footer class="pd-platform">
+    <h3>¿Dónde podrás usar Puente?</h3>
+    <div class="pd-platform-buttons" role="group" aria-label="Explorar plataformas">
+      <button type="button" data-platform="web" aria-pressed="true">Web</button>
+      <button type="button" data-platform="mobile" aria-pressed="false">Móvil</button>
+      <button type="button" data-platform="desktop" aria-pressed="false">Escritorio</button>
+    </div>
+    <p data-platform-copy aria-live="polite">Consulta desde el navegador los momentos que tu familiar ha elegido compartir.</p>
+  </footer>
+</section>
+    </section>
+
+    <!-- CONCISE LAUNCH RESERVATION -->
+    <section id="beta" class="card" style="border-color:rgba(34,197,94,0.45);">
+      <div id="reservedBanner" hidden style="margin-bottom:16px;padding:14px 16px;border-radius:12px;background:rgba(34,197,94,0.14);border:1px solid rgba(34,197,94,0.45);color:#dcfce7;font-size:0.9rem;">
+        ✅ <b>¡Reserva de 1 € confirmada!</b> Te avisaremos por correo en cuanto finalice la ventana de validación.
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <span class="pill">Plan al lanzar: <s>19,00 €/mes</s> → 13,30 €/mes</span>
+        <span id="sprintCountdown" style="font-family:var(--mono);font-size:0.84rem;font-weight:700;color:#7dd3fc;">✨ Public Beta abierta · Reserva de 1 €</span>
+      </div>
+      <h2 style="margin:4px 0 8px;font-size:1.3rem;">¿Quieres que Puente nazca?</h2>
+      <p style="color:var(--muted);font-size:0.91rem;margin:0 0 16px;">
+        Reserva tu plaza con <b>1 € reembolsable en Stripe</b> para que despleguemos la versión completa en producción. Consulta las condiciones y descuentos en <a href="/terminos" style="color:var(--accent);">Términos</a>.
+      </p>
+      <div style="display:grid;gap:12px;max-width:680px;">
+        <label style="display:flex;gap:10px;align-items:flex-start;font-size:0.83rem;color:#cbd5e1;cursor:pointer;">
+          <input id="legalConsent" type="checkbox" style="width:auto;margin-top:3px;" />
+          <span>Acepto los <a href="/terminos" target="_blank" rel="noopener" style="color:var(--accent);">Términos</a> y la <a href="/privacidad" target="_blank" rel="noopener" style="color:var(--accent);">Política de Privacidad</a> de Lurval.</span>
+        </label>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+          <button id="reserveStripeBtn" class="btn btn-primary" type="button">Reservar lanzamiento por 1 € →</button>
+          <span id="formStatus" style="font-size:0.85rem;color:#86efac;"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="yr"></span> Puente · <a href="/">lurval.com</a> · <a href="/aviso-legal">Aviso Legal</a> · <a href="/privacidad">Privacidad</a> · <a href="/terminos">Términos</a> · <a href="/contacto">Contacto</a></span>
+    <span>Demo interactiva en navegador</span>
+  </footer>
+
+  <script src="/sprints-config.js?v=4"></script>
+  <script>
+    document.getElementById("yr").textContent = String(new Date().getFullYear());
+    (function initSprintReserve(projectKey, productTitle) {
+      const sp = (window.LURVAL_SPRINTS || {})[projectKey];
+      const badgeEl = document.getElementById("sprintCountdown");
+      const btnEl = document.getElementById("reserveStripeBtn");
+      const chkEl = document.getElementById("legalConsent");
+      const statusEl = document.getElementById("formStatus");
+      const okBanner = document.getElementById("reservedBanner");
+      if (okBanner && new URLSearchParams(window.location.search).get("reserved") === "1") {
+        okBanner.hidden = false;
+      }
+      function computeState() {
+        if (!sp || (sp.status === "OPEN" && !sp.deadlineIso)) {
+          return { text: "✨ Public Beta abierta · Reserva de 1 €", closed: false, cls: "" };
+        }
+        if (sp.status === "LAUNCHED") {
+          return { text: "🚀 ¡Este proyecto nace oficialmente y pasa a LIVE!", closed: false, cls: "launched" };
+        }
+        if (sp.status === "CANCELLED") {
+          return { text: "💤 Este proyecto no se lanzó — Reservas de 1 € devueltas al 100 %", closed: true, cls: "expired" };
+        }
+        const diffMs = new Date(sp.deadlineIso).getTime() - Date.now();
+        if (diffMs <= 0) {
+          return { text: "⏰ Cuenta atrás en 0 — Evaluando lanzamiento (si no nace, tu 1 € vuelve al 100 %)", closed: true, cls: "expired" };
+        }
+        const totalMins = Math.floor(diffMs / 60000);
+        const days = Math.floor(totalMins / 1440);
+        const hours = Math.floor((totalMins % 1440) / 60);
+        const mins = totalMins % 60;
+        const t = days > 0
+          ? `${days} ${days === 1 ? "día" : "días"} y ${hours} ${hours === 1 ? "hora" : "horas"}`
+          : (hours > 0 ? `${hours} ${hours === 1 ? "hora" : "horas"} y ${mins} min` : `${Math.max(1, mins)} min`);
+        return { text: `⏳ Quedan ${t} para saber si ${productTitle} nace`, closed: false, cls: "" };
+      }
+      function renderState() {
+        const st = computeState();
+        if (badgeEl) {
+          badgeEl.textContent = st.text;
+          badgeEl.style.color = st.cls === "expired" ? "#fca5a5" : (st.cls === "launched" ? "#86efac" : "#7dd3fc");
+        }
+        if (btnEl) {
+          if (st.closed) {
+            btnEl.disabled = true;
+            btnEl.textContent = "Ventana de reserva cerrada";
+            btnEl.style.opacity = "0.55";
+            btnEl.style.cursor = "not-allowed";
+          } else {
+            btnEl.disabled = false;
+            btnEl.textContent = (sp && sp.paymentLinkUrl)
+              ? "Reservar lanzamiento por 1 € (reembolsable) →"
+              : "Reservar lanzamiento por 1 € (activando pasarela Stripe...)";
+          }
+        }
+      }
+      if (btnEl) {
+        btnEl.addEventListener("click", () => {
+          const st = computeState();
+          if (st.closed) return;
+          if (chkEl && !chkEl.checked) {
+            statusEl.style.color = "#fca5a5";
+            statusEl.innerHTML = "⚠️ Marca la casilla de aceptación de términos y privacidad antes de continuar.";
+            return;
+          }
+          if (sp && sp.paymentLinkUrl) {
+            statusEl.style.color = "#86efac";
+            statusEl.innerHTML = "🔒 Abriendo pasarela segura de Stripe (retención reembolsable de 1,00 €)...";
+            window.location.href = sp.paymentLinkUrl;
+          } else {
+            statusEl.style.color = "#fde68a";
+            statusEl.innerHTML = '⏳ Pasarela Stripe en activación final. Escríbenos desde <a href="/contacto" style="color:#7dd3fc;">lurval.com/contacto</a>.';
+          }
+        });
+      }
+      renderState();
+      setInterval(renderState, 30000);
+    })("puente-1225", "Puente");
+  </script>
+  <script>
+    (() => {
+  const root = document.getElementById('puente-demo');
+  if (!root) return;
+  const get = selector => root.querySelector(selector);
+  const moments = [
+    { time:'08:30', name:'Desayuno', kind:'usual', usual:'He desayunado en la cocina, como siempre.', change:'Hoy he desayunado más tarde de lo habitual.' },
+    { time:'11:00', name:'Paseo', kind:'change', usual:'He dado mi paseo de siempre por el barrio.', change:'Hoy me he quedado en casa en vez de salir a pasear.' },
+    { time:'14:15', name:'Comida', kind:'usual', usual:'He comido en casa, a la hora de siempre.', change:'Hoy he comido con una vecina.' },
+    { time:'18:00', name:'Lectura', kind:'private', usual:'He leído un rato después de merendar.', change:'Hoy he dejado el libro para mañana.' }
+  ];
+  const states = {
+    usual:{ label:'Habitual', icon:'✓' },
+    change:{ label:'Distinto', icon:'~' },
+    private:{ label:'Privado', icon:'–' }
+  };
+  const platforms = {
+    web:'Consulta desde el navegador los momentos que tu familiar ha elegido compartir.',
+    mobile:'Anota cómo ha ido tu día estés donde estés y elige qué momentos quieres compartir.',
+    desktop:'Abre la línea del día en tu ordenador y recibe avisos discretos cuando tu familiar comparta un cambio.'
+  };
+  let selected = 1;
+  const select = get('#pd-state');
+  const detail = get('[data-detail]');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let pulse, reveal;
+  const buttons = moments.map((moment, index) => {
+    const item = document.createElement('li');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'pd-signal';
+    button.innerHTML = `<span class="pd-dot" aria-hidden="true"></span><span class="pd-name">${moment.name}</span><span class="pd-time">${moment.time}</span><span class="pd-status"></span>`;
+    button.addEventListener('click', () => {
+      selected = index;
+      render(true);
+    });
+    item.append(button);
+    get('[data-track]').append(item);
+    return button;
+  });
+  function render(animate = false) {
+    moments.forEach((moment, index) => {
+      const button = buttons[index];
+      button.dataset.kind = moment.kind;
+      button.setAttribute('aria-pressed', String(index === selected));
+      button.querySelector('.pd-dot').textContent = states[moment.kind].icon;
+      button.querySelector('.pd-status').textContent = states[moment.kind].label;
+    });
+    const moment = moments[selected];
+    select.value = moment.kind;
+    get('[data-current]').textContent = `${moment.time} · ${moment.name}`;
+    get('[data-preview-label]').textContent = moment.kind === 'private' ? 'Solo para Elena' : 'Lo que lee su familia';
+    get('[data-preview-text]').textContent = moment.kind === 'private' ? 'Este momento no aparece en la línea del día de su familia.' : `«${moment[moment.kind]}»`;
+    const shared = `${moments.filter(row => row.kind !== 'private').length} de ${moments.length}`;
+    const changes = String(moments.filter(row => row.kind === 'change').length);
+    if (get('[data-shared]').textContent !== shared) get('[data-shared]').textContent = shared;
+    if (get('[data-changes]').textContent !== changes) get('[data-changes]').textContent = changes;
+    pulse?.cancel();
+    reveal?.cancel();
+    if (animate && !motion.matches && detail.animate) {
+      pulse = buttons[selected].querySelector('.pd-dot').animate(
+        [{ transform:'scale(.88)', boxShadow:'0 0 0 0 #38bdf888' }, { transform:'scale(1)', boxShadow:'0 0 0 12px #38bdf800' }],
+        { duration:440, easing:'ease-out' }
+      );
+      reveal = detail.animate([{ opacity:.65, transform:'translateY(3px)' }, { opacity:1, transform:'translateY(0)' }], { duration:220, easing:'ease-out' });
+    }
+  }
+  select.addEventListener('change', () => {
+    moments[selected].kind = select.value;
+    render(true);
+  });
+  const platformButtons = [...root.querySelectorAll('[data-platform]')];
+  platformButtons.forEach(button => button.addEventListener('click', () => {
+    platformButtons.forEach(tab => tab.setAttribute('aria-pressed', String(tab === button)));
+    get('[data-platform-copy]').textContent = platforms[button.dataset.platform];
+  }));
+  render();
+})();
+  </script>
+</body>
+</html>
