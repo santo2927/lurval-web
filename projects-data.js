@@ -649,3 +649,4 @@ window.LURVAL_PROJECTS = [
     tags: ["Spring Boot", "TypeScript", "Vite", "PostgreSQL", "Nginx TLS", "Python", "Ollama", "Docker"],
   },
 ];
+window.LURVAL_PROJECTS = window.LURVAL_PROJECTS.filter((p) => p.id !== "bici-vale"); // retirado
