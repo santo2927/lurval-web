@@ -4,7 +4,6 @@ const I18N = {
   es: {
     nav_live: "LIVE",
     nav_beta: "Public Beta",
-    nav_me: "Sobre mí",
     nav_legal: "Aviso Legal",
     nav_privacy: "Privacidad",
     nav_terms: "Términos",
@@ -42,68 +41,10 @@ const I18N = {
     net_sub: "Si te interesa alguno de los productos, quieres proponer una idea o hacer networking, nos vemos en LinkedIn o escríbenos desde el formulario de contacto.",
     c_linkedin: "Conectar en LinkedIn",
     net_contact: "Enviar mensaje →",
-    net_me: "Ver portfolio (/me) →",
-    // /me portfolio
-    me_sub_eng: "Ingeniería",
-    me_sub_exp: "Trayectoria",
-    me_sub_stack: "Oficio",
-    hero_pill: "Madrid, ES · Senior Backend & AI Tech @ Iberia · Founder @ Lurval",
-    hero_title: 'Ingeniería Backend &amp; IA aplicada.<br /><span class="gradient-text">Productos reales de extremo a extremo.</span>',
-    hero_lead:
-      "Soy Alejandro Fernández San Román. Trabajo como Senior Backend & AI Tech en Iberia desarrollando aplicaciones full-stack con Java/Spring potenciadas con IA (RAG, bases de datos vectoriales, Copilot y automatizaciones con Notion/Jira), tras liderar infraestructura logística global en Inditex. Bajo Lurval construyo mi propia suite de software y sistemas multi-agente.",
-    cta_explore: "Ver productos de Lurval →",
-    cta_talk: "Contactar →",
-    m_years: "Años programando",
-    m_scale: "Logística & IA en producción",
-    m_agents: "Agentes IA autónomos",
-    m_e2e: "Backend · IA · Infra · Mobile",
-    eng_eyebrow: "INGENIERÍA & SISTEMAS PROPIOS",
-    eng_title: "Arquitectura, IA & Proyectos Técnicos",
-    eng_sub: "Sistemas de producción, motores multi-agente e infraestructura que diseño y opero más allá de los productos comerciales de Lurval.",
-    view_arch: "Abrir ficha completa del proyecto →",
-    exp_eyebrow: "TRAYECTORIA PROBADA",
-    exp_title: "Experiencia en Producción de Alta Escala",
-    exp0_date: "Jun 2026 — Actualidad",
-    exp0_role: "Backend Senior & AI Tech",
-    exp0_desc:
-      "Desarrollo de aplicaciones full-stack con foco en arquitectura backend Java y Spring potenciada con IA (GitHub Copilot integrado en el ciclo de desarrollo). Implementación de sistemas RAG (Retrieval-Augmented Generation), bases de datos vectoriales y automatización de flujos y tareas técnicas conectando Notion, Jira y herramientas de ingeniería.",
-    exp1_date: "Dic 2023 — Jun 2026",
-    exp1_role: "Senior Backend Engineer & Infrastructure Specialist",
-    exp1_desc:
-      "Optimización y automatización de la capa de clasificación en la infraestructura logística global de Inditex. Diseño de microservicios distribuidos, AWS Lambdas consumidas por bots logísticos, colas Kafka/SQS, IaC con Terraform y CloudFormation, Kubernetes y respuesta a incidentes críticos 24/7 con observabilidad en CloudWatch y Grafana.",
-    exp2_date: "Abr 2022 — Dic 2023",
-    exp2_role: "Java Developer & Microservices Architect",
-    exp2_desc:
-      "Rediseño de sistemas legacy hacia microservicios con arquitectura hexagonal, pipelines CI/CD automatizados, integración de bases de datos mediante Kafka CDC (Change Data Capture) y pruebas de estrés, rendimiento y escalabilidad.",
-    exp3_date: "2019 — 2022",
-    exp3_role: "Full-Stack Engineer & Technical Lead",
-    exp3_desc:
-      "Liderazgo técnico y Scrum de plataforma full-stack para gestión interna, más de 175 proyectos independientes en Python, Java y Android (Kotlin/Java) aplicando SOLID, Clean Code y TDD.",
-    stack_eyebrow: "ARQUITECTURA & OFICIO",
-    stack_title: "Cómo construyo software",
-    p1_title: "Backend Java/Spring & Arquitectura Hexagonal",
-    p1_desc:
-      "Dominios desacoplados en Java / Spring Boot y Python, TDD, contratos estrictos y desarrollo acelerado con IA (GitHub Copilot) sin sacrificar calidad ni mantenibilidad.",
-    p2_title: "IA Aplicada, RAG & Automatización",
-    p2_desc:
-      "Sistemas RAG sobre bases de datos vectoriales, agentes autónomos con control determinista de presupuesto y automatizaciones técnicas integrando Notion, Jira y CI/CD.",
-    p3_title: "Cloud, Infraestructura & Producto Completo",
-    p3_desc:
-      "AWS, Kubernetes, Terraform, Docker, mTLS y entrega real end-to-end: desde el dominio backend hasta web TypeScript, app móvil y facturación Stripe.",
-    // project detail
-    p_back_me: "← Volver a /me",
-    p_problem: "El Problema",
-    p_solution: "La Solución",
-    p_flow: "Flujo & Arquitectura de Alto Nivel",
-    p_arch: "Decisiones de Ingeniería & Seguridad",
-    p_impact: "Impacto & Capacidades",
-    p_talk: "Hablar sobre este proyecto en LinkedIn ↗",
-    p_others: "Otros proyectos técnicos",
   },
   en: {
     nav_live: "LIVE",
     nav_beta: "Public Beta",
-    nav_me: "About me",
     nav_legal: "Legal Notice",
     nav_privacy: "Privacy",
     nav_terms: "Terms",
@@ -141,61 +82,6 @@ const I18N = {
     net_sub: "Interested in one of our products, have an idea to share, or want to network? Let's connect on LinkedIn or drop us a message via the contact page.",
     c_linkedin: "Connect on LinkedIn",
     net_contact: "Send a message →",
-    net_me: "View portfolio (/me) →",
-    me_sub_eng: "Engineering",
-    me_sub_exp: "Experience",
-    me_sub_stack: "Craft",
-    hero_pill: "Madrid, ES · Senior Backend & AI Tech @ Iberia · Founder @ Lurval",
-    hero_title: 'Backend Engineering &amp; Applied AI.<br /><span class="gradient-text">End-to-end products built to ship.</span>',
-    hero_lead:
-      "I am Alejandro Fernández San Román — Senior Backend & AI Tech at Iberia building Java/Spring full-stack applications enhanced with RAG, vector databases, Copilot, and Notion/Jira automations, after leading global logistics infrastructure at Inditex. Under Lurval I build my own SaaS suite and multi-agent systems.",
-    cta_explore: "Explore Lurval products →",
-    cta_talk: "Contact →",
-    m_years: "Years coding",
-    m_scale: "Production logistics & AI",
-    m_agents: "Autonomous AI agents",
-    m_e2e: "Backend · AI · Infra · Mobile",
-    eng_eyebrow: "ENGINEERING & SYSTEMS",
-    eng_title: "Architecture, AI & Technical Work",
-    eng_sub: "Production systems, multi-agent engines, and cloud infrastructure I design and run alongside Lurval's commercial products.",
-    view_arch: "Open full project page →",
-    exp_eyebrow: "PROVEN TRACK RECORD",
-    exp_title: "High-Scale Production Experience",
-    exp0_date: "Jun 2026 — Present",
-    exp0_role: "Senior Backend & AI Tech",
-    exp0_desc:
-      "Full-stack application engineering anchored in Java/Spring backends enhanced with AI (GitHub Copilot). RAG pipelines over vector databases and workflow automations connecting Notion, Jira, and engineering tooling.",
-    exp1_date: "Dec 2023 — Jun 2026",
-    exp1_role: "Senior Backend Engineer & Infrastructure Specialist",
-    exp1_desc:
-      "Optimization and automation of the global logistics sorting layer at Inditex. Distributed microservices, AWS Lambdas consumed by warehouse bots, Kafka/SQS, Terraform/CloudFormation IaC, Kubernetes, and 24/7 incident response.",
-    exp2_date: "Apr 2022 — Dec 2023",
-    exp2_role: "Java Developer & Microservices Architect",
-    exp2_desc:
-      "Legacy modernization into hexagonal microservices, automated CI/CD pipelines, Kafka CDC database integration, and high-throughput performance testing.",
-    exp3_date: "2019 — 2022",
-    exp3_role: "Full-Stack Engineer & Technical Lead",
-    exp3_desc:
-      "Technical leadership and Scrum delivery of an internal full-stack platform plus 175+ independent projects across Python, Java, and Android (Kotlin/Java) with SOLID and TDD.",
-    stack_eyebrow: "ARCHITECTURE & CRAFT",
-    stack_title: "How I build software",
-    p1_title: "Java/Spring Backend & Hexagonal Craft",
-    p1_desc:
-      "Decoupled domains in Java / Spring Boot and Python, TDD, strict API contracts, and AI-accelerated engineering without compromising maintainability.",
-    p2_title: "Applied AI, RAG & Automation",
-    p2_desc:
-      "RAG pipelines on vector databases, deterministic-budget autonomous agents, and technical workflow automations across Notion, Jira, and CI/CD.",
-    p3_title: "Cloud, Infrastructure & Full Product",
-    p3_desc:
-      "AWS, Kubernetes, Terraform, Docker, mTLS, and true end-to-end delivery from backend domain to TypeScript web, mobile apps, and Stripe billing.",
-    p_back_me: "← Back to /me",
-    p_problem: "The Problem",
-    p_solution: "The Solution",
-    p_flow: "High-Level Architecture Flow",
-    p_arch: "Engineering & Security Decisions",
-    p_impact: "Impact & Capabilities",
-    p_talk: "Discuss this project on LinkedIn ↗",
-    p_others: "More technical projects",
   },
 };
 
@@ -401,213 +287,8 @@ function renderHomeView(dict) {
           <p class="section-sub">${dict.net_sub}</p>
         </div>
         <div class="contact-actions">
-          <a class="btn-primary" href="https://www.linkedin.com/in/afsanroman" target="_blank" rel="noopener noreferrer">${dict.c_linkedin} ↗</a>
+          <a class="btn-primary" href="https://www.linkedin.com/company/147141195" target="_blank" rel="noopener noreferrer">${dict.c_linkedin} ↗</a>
           <a class="btn-ghost" href="/contacto" data-spa-link="/contacto">${dict.net_contact}</a>
-          <a class="btn-ghost" href="/me" data-spa-link="/me">${dict.net_me}</a>
-        </div>
-      </div>
-    </section>
-  `;
-}
-
-function renderMeView(dict) {
-  const projects = window.LURVAL_PROJECTS || [];
-  const engProjects = projects.filter((p) => !p.liveUrl);
-
-  const engCards = engProjects
-    .map(
-      (p) => `
-      <a class="proj-card" href="/proyecto/${encodeURIComponent(p.id)}" data-spa-link="/proyecto/${encodeURIComponent(p.id)}" style="text-decoration:none;color:inherit;">
-        <div>
-          <div class="proj-top">
-            <span class="mono-badge">${p.domain}</span>
-            <span class="state-badge ${p.statusClass}">${p.status[currentLang]}</span>
-          </div>
-          <h3>${p.title[currentLang]}</h3>
-          <p>${p.summary[currentLang]}</p>
-          <div class="chips">${p.tags.map((t) => `<span>${t}</span>`).join("")}</div>
-        </div>
-        <div class="proj-foot"><span>${dict.view_arch}</span></div>
-      </a>`
-    )
-    .join("");
-
-  return `
-    <section class="container hero">
-      <div class="hero-copy">
-        <div class="status-pill"><span class="pulse-dot"></span><span>${dict.hero_pill}</span></div>
-        <h1 class="hero-title">${dict.hero_title}</h1>
-        <p class="hero-lead">${dict.hero_lead}</p>
-        <div class="hero-cta">
-          <a class="btn-primary" href="/" data-spa-link="/">${dict.cta_explore}</a>
-          <a class="btn-ghost" href="/contacto" data-spa-link="/contacto">${dict.cta_talk}</a>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;">
-          <button class="btn-ghost btn-sm" type="button" onclick="scrollSectionClean('engineering')">${dict.me_sub_eng}</button>
-          <button class="btn-ghost btn-sm" type="button" onclick="scrollSectionClean('experience')">${dict.me_sub_exp}</button>
-          <button class="btn-ghost btn-sm" type="button" onclick="scrollSectionClean('stack')">${dict.me_sub_stack}</button>
-        </div>
-        <div class="hero-metrics">
-          <div class="metric"><span class="metric-val">7+</span><span class="metric-lbl">${dict.m_years}</span></div>
-          <div class="metric"><span class="metric-val">24/7</span><span class="metric-lbl">${dict.m_scale}</span></div>
-          <div class="metric"><span class="metric-val">11</span><span class="metric-lbl">${dict.m_agents}</span></div>
-          <div class="metric"><span class="metric-val">100%</span><span class="metric-lbl">${dict.m_e2e}</span></div>
-        </div>
-      </div>
-
-      <div class="hero-terminal" aria-label="Lurval system telemetry">
-        <div class="term-bar">
-          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-          <span class="term-title">lurval-edge — production-blueprint</span>
-        </div>
-        <pre class="term-body"><code><span class="c-muted">$</span> <span class="c-cmd">lurval status --architect</span>
-<span class="c-key">engineer:</span>    Alejandro Fernández San Román
-<span class="c-key">role:</span>        Senior Backend &amp; AI Tech @ Iberia
-<span class="c-key">core_stack:</span>  Java · Spring Boot · RAG · Vector DBs · AWS · Kubernetes
-
-<span class="c-muted">$</span> <span class="c-cmd">lurval suite --list</span>
-<span class="c-ok">●</span> <span class="c-hl">lurval.com/nutrisync</span>    SaaS B2B2C Nutrición &amp; Fitness   <span class="c-tag">[PUBLIC BETA]</span>
-<span class="c-ok">●</span> <span class="c-hl">autoco.internal</span>     Empresa Autónoma (11 agentes IA) <span class="c-tag">[LIVE · mTLS]</span>
-<span class="c-ok">●</span> <span class="c-hl">lurval.com/cazarecargos</span>   Auditoría CSV WooCommerce        <span class="c-tag">[PUBLIC BETA]</span>
-<span class="c-ok">●</span> <span class="c-hl">private-cloud.nas</span>   Nube Privada &amp; Java 25 Voice Bot <span class="c-tag">[LIVE 24/7]</span>
-
-<span class="c-muted">$</span> <span class="c-cmd">lurval workflow</span>
-<span class="c-str">"AI-Native Engineering · RAG · Hexagonal · Notion/Jira Automation"</span></code></pre>
-      </div>
-    </section>
-
-    <section id="engineering" class="container section">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">${dict.eng_eyebrow}</span>
-          <h2>${dict.eng_title}</h2>
-          <p class="section-sub">${dict.eng_sub}</p>
-        </div>
-      </div>
-      <div class="projects-grid">${engCards}</div>
-    </section>
-
-    <section id="experience" class="container section">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">${dict.exp_eyebrow}</span>
-          <h2>${dict.exp_title}</h2>
-        </div>
-      </div>
-      <div class="timeline">
-        <article class="tl-card">
-          <div class="tl-meta"><span class="tl-date">${dict.exp0_date}</span><span class="tl-company">Iberia</span></div>
-          <h3>${dict.exp0_role}</h3>
-          <p>${dict.exp0_desc}</p>
-          <div class="chips"><span>Java &amp; Spring Boot</span><span>RAG</span><span>Vector Databases</span><span>GitHub Copilot</span><span>Full-Stack</span><span>Notion &amp; Jira</span></div>
-        </article>
-        <article class="tl-card">
-          <div class="tl-meta"><span class="tl-date">${dict.exp1_date}</span><span class="tl-company">Inditex</span></div>
-          <h3>${dict.exp1_role}</h3>
-          <p>${dict.exp1_desc}</p>
-          <div class="chips"><span>AWS Lambda &amp; SQS</span><span>Kubernetes</span><span>Docker</span><span>Terraform</span><span>Kafka</span><span>Spring Boot</span><span>Grafana</span></div>
-        </article>
-        <article class="tl-card">
-          <div class="tl-meta"><span class="tl-date">${dict.exp2_date}</span><span class="tl-company">Hotelbeds</span></div>
-          <h3>${dict.exp2_role}</h3>
-          <p>${dict.exp2_desc}</p>
-          <div class="chips"><span>Hexagonal Architecture</span><span>Java &amp; Spring</span><span>Kafka CDC</span><span>AWS</span><span>Docker</span><span>PostgreSQL</span></div>
-        </article>
-        <article class="tl-card">
-          <div class="tl-meta"><span class="tl-date">${dict.exp3_date}</span><span class="tl-company">Catenon · Freelance · UltraGaming</span></div>
-          <h3>${dict.exp3_role}</h3>
-          <p>${dict.exp3_desc}</p>
-          <div class="chips"><span>Spring Boot</span><span>Angular</span><span>Python</span><span>Android / Kotlin</span><span>JWT</span><span>TDD &amp; SOLID</span></div>
-        </article>
-      </div>
-    </section>
-
-    <section id="stack" class="container section">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">${dict.stack_eyebrow}</span>
-          <h2>${dict.stack_title}</h2>
-        </div>
-      </div>
-      <div class="pillars-grid">
-        <div class="pillar-card">
-          <div class="pillar-icon">⬡</div>
-          <h3>${dict.p1_title}</h3>
-          <p>${dict.p1_desc}</p>
-          <div class="chips"><span>Java 17</span><span>Spring Boot 3</span><span>Python 3.12</span><span>PostgreSQL</span><span>Kafka</span></div>
-        </div>
-        <div class="pillar-card">
-          <div class="pillar-icon">☁</div>
-          <h3>${dict.p2_title}</h3>
-          <p>${dict.p2_desc}</p>
-          <div class="chips"><span>RAG</span><span>Vector DBs</span><span>Multi-Agent AI</span><span>Notion &amp; Jira</span><span>GitHub Actions</span></div>
-        </div>
-        <div class="pillar-card">
-          <div class="pillar-icon">⚡</div>
-          <h3>${dict.p3_title}</h3>
-          <p>${dict.p3_desc}</p>
-          <div class="chips"><span>AWS</span><span>Kubernetes</span><span>Terraform</span><span>TypeScript</span><span>Android / Expo</span><span>Stripe</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="container section">
-      <div class="contact-card">
-        <div>
-          <span class="eyebrow">${dict.net_eyebrow}</span>
-          <h2>${dict.net_title}</h2>
-          <p class="section-sub">${dict.net_sub}</p>
-        </div>
-        <div class="contact-actions">
-          <a class="btn-primary" href="https://www.linkedin.com/in/afsanroman" target="_blank" rel="noopener noreferrer">${dict.c_linkedin} ↗</a>
-          <a class="btn-ghost" href="/contacto" data-spa-link="/contacto">${dict.net_contact}</a>
-        </div>
-      </div>
-    </section>
-  `;
-}
-
-function renderProjectDetailView(dict, projectId) {
-  const projects = window.LURVAL_PROJECTS || [];
-  const engProjects = projects.filter((p) => !p.liveUrl);
-  const proj = engProjects.find((p) => p.id === projectId) || engProjects[0];
-  if (!proj) return renderMeView(dict);
-  const others = engProjects.filter((p) => p.id !== proj.id).slice(0, 3);
-  return `
-    <section class="container legal-page" style="max-width:1060px;">
-      <a class="back-link" href="/me" data-spa-link="/me">${dict.p_back_me}</a>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px;">
-        <span class="mono-badge">${proj.domain}</span>
-        <span class="state-badge ${proj.statusClass}">${proj.status[currentLang]}</span>
-      </div>
-      <h1 class="hero-title" style="font-size:clamp(1.75rem,3.4vw,2.6rem);margin-bottom:14px;">${proj.title[currentLang]}</h1>
-      <p class="hero-lead" style="max-width:72ch;margin-bottom:20px;">${proj.summary[currentLang]}</p>
-      <div class="chips" style="margin-bottom:24px;">${proj.tags.map((x) => `<span>${x}</span>`).join("")}</div>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:32px;">
-        <a class="btn-primary" href="https://www.linkedin.com/in/afsanroman" target="_blank" rel="noopener noreferrer">${dict.p_talk}</a>
-        <a class="btn-ghost" href="/contacto" data-spa-link="/contacto">${dict.net_contact}</a>
-      </div>
-      <div class="legal-card" style="margin-bottom:18px;">
-        <h2>${dict.p_flow}</h2>
-        <div class="flow-row">
-          ${(proj.flow[currentLang] || []).map((step, i) => `<div class="flow-step"><small>0${i + 1}</small>${step}</div>`).join("")}
-        </div>
-        <h2>${dict.p_problem}</h2><p>${proj.problem[currentLang]}</p>
-        <h2>${dict.p_solution}</h2><p>${proj.solution[currentLang]}</p>
-        <h2>${dict.p_arch}</h2><ul>${proj.arch[currentLang].map((li) => `<li>${li}</li>`).join("")}</ul>
-        <h2>${dict.p_impact}</h2><ul>${proj.highlights[currentLang].map((li) => `<li>${li}</li>`).join("")}</ul>
-      </div>
-      <div style="margin-top:34px;">
-        <span class="eyebrow">${dict.p_others}</span>
-        <div class="other-grid">
-          ${others
-            .map(
-              (o) => `<a class="other-card" href="/proyecto/${encodeURIComponent(o.id)}" data-spa-link="/proyecto/${encodeURIComponent(o.id)}">
-                <div style="font-family:var(--mono);font-size:0.73rem;color:var(--accent);margin-bottom:5px;">${o.domain}</div>
-                <div style="font-weight:700;font-size:0.94rem;">${o.title[currentLang]}</div>
-              </a>`
-            )
-            .join("")}
         </div>
       </div>
     </section>
@@ -757,7 +438,7 @@ function renderContactView() {
           </div>
           <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:4px;">
             <button class="btn-primary" type="submit">${isEn ? "Send message →" : "Enviar mensaje →"}</button>
-            <a class="btn-ghost" href="https://www.linkedin.com/in/afsanroman" target="_blank" rel="noopener noreferrer">${
+            <a class="btn-ghost" href="https://www.linkedin.com/company/147141195" target="_blank" rel="noopener noreferrer">${
               isEn ? "Or message on LinkedIn ↗" : "O escribir por LinkedIn ↗"
             }</a>
           </div>
@@ -791,8 +472,8 @@ function wireContactForm() {
       status.style.color = "#fde68a";
       status.innerHTML =
         currentLang === "en"
-          ? '⏳ Contact relay is being activated. Meanwhile, message us directly on <a href="https://www.linkedin.com/in/afsanroman" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;">LinkedIn ↗</a>.'
-          : '⏳ Estamos activando el envío directo del formulario. Mientras tanto, escríbenos por <a href="https://www.linkedin.com/in/afsanroman" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;">LinkedIn ↗</a>.';
+          ? '⏳ Contact relay is being activated. Meanwhile, message us directly on <a href="https://www.linkedin.com/company/147141195" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;">LinkedIn ↗</a>.'
+          : '⏳ Estamos activando el envío directo del formulario. Mientras tanto, escríbenos por <a href="https://www.linkedin.com/company/147141195" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;">LinkedIn ↗</a>.';
       return;
     }
 
@@ -870,14 +551,21 @@ function renderCurrentRoute(scrollToId = null) {
   const root = document.getElementById("spaRoot");
   if (!root) return;
 
-  if (route === "/me") {
-    document.title = "Alejandro Fernández — Portfolio | Lurval";
-    root.innerHTML = renderMeView(dict);
-  } else if (route.startsWith("/proyecto/")) {
-    const pid = decodeURIComponent(route.slice("/proyecto/".length));
-    document.title = "Proyecto — Lurval";
-    root.innerHTML = renderProjectDetailView(dict, pid);
-  } else if (route === "/aviso-legal") {
+  // el portfolio personal ya no vive aquí
+  if (route === "/me" || route === "/project" || route.startsWith("/proyecto/")) {
+    history.replaceState(null, "", "/");
+    return renderCurrentRoute();
+  }
+
+  let robots = document.querySelector("meta[name=robots]");
+  if (!robots) {
+    robots = document.createElement("meta");
+    robots.name = "robots";
+    document.head.appendChild(robots);
+  }
+  robots.content = route === "/aviso-legal" || route === "/privacidad" ? "noindex" : "index";
+
+  if (route === "/aviso-legal") {
     document.title = "Aviso Legal — Lurval";
     root.innerHTML = renderLegalNoticeView();
   } else if (route === "/privacidad") {
@@ -956,12 +644,6 @@ document.addEventListener("DOMContentLoaded", () => {
       sessionStorage.setItem("lurval_lang", currentLang);
       renderCurrentRoute();
     });
-  }
-
-  // Handle legacy /project?id=foo bookmarks cleanly
-  if (normalizeRoute(window.location.pathname) === "/project") {
-    const pid = new URLSearchParams(window.location.search).get("id");
-    history.replaceState(null, "", pid ? `/proyecto/${encodeURIComponent(pid)}` : "/me");
   }
 
   renderCurrentRoute();
