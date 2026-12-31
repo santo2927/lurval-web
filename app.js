@@ -344,13 +344,15 @@ function renderPrivacyView() {
           <li><strong>Formulario de contacto:</strong> Tratamos los datos que envíes en <a href="/contacto" data-spa-link="/contacto">/contacto</a> solo para responder a tu consulta.</li>
         </ul>
         <p><strong>Seguridad bancaria:</strong> Lurval <strong>nunca recibe ni almacena</strong> el número de tu tarjeta ni tu CVC; todo ocurre en la infraestructura PCI-DSS Nivel 1 de <strong>Stripe Payments Europe, Ltd.</strong></p>
+        <p><strong>NutriSync en uso real:</strong> tratamos los datos de la cuenta del especialista y, por encargo suyo, los de sus clientes: plan de comidas y entrenos, peso, lo que cuentan en su ficha, los mensajes del chat y el resumen de los entrenos que suben. El archivo del reloj se lee en el dispositivo y no guardamos el recorrido.</p>
         <h2>3. Base jurídica y encargados del tratamiento</h2>
         <ul>
           <li><strong>Bases legales:</strong> Ejecución precontractual/contractual (Art. 6.1.b RGPD), obligaciones fiscales (Art. 6.1.c) y consentimiento (Art. 6.1.a).</li>
           <li><strong>Proveedores técnicos (UE / garantías RGPD):</strong> Stripe Payments Europe, Ltd. (pagos), Amazon SES <code>eu-west-1</code> (correos transaccionales) y GitHub Pages (alojamiento estático).</li>
         </ul>
-        <h2>4. Nota sobre Nutri Platform (Art. 9 RGPD)</h2>
-        <p>Antes del paso a producción comercial (LIVE) con datos reales de pacientes, Lurval facilitará un Contrato de Encargo de Tratamiento (DPA) específico conforme al Art. 9 del RGPD.</p>
+        <h2>4. NutriSync: datos de salud y asistente de IA</h2>
+        <p>El responsable de los datos de cada cliente es su especialista. Lurval los trata como encargado, según el acuerdo de tratamiento de datos que el especialista acepta al registrarse. La aplicación y su base de datos están en Cloudflare.</p>
+        <p><strong>Asistente de IA (opcional):</strong> solo contesta si el especialista lo activa y el cliente lo acepta, y el cliente puede desactivarlo cuando quiera. Entonces se envían su plan, su ficha y los últimos mensajes, sin su nombre, a OpenRouter y al proveedor del modelo, que pueden estar fuera de la UE. Pedimos que no los guarden ni entrenen con ellos. El especialista ve todas las respuestas. El asistente puede equivocarse y no sustituye a un médico.</p>
         <h2>5. Conservación, derechos y cookies</h2>
         <p>Si un proyecto no nace, liberamos tu retención al 100 % y no te enviamos spam. Puedes ejercer tus derechos RGPD (acceso, rectificación, supresión, oposición, limitación y portabilidad) desde <a href="/contacto" data-spa-link="/contacto">/contacto</a> o reclamar ante la <a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer">AEPD</a>. No instalamos cookies publicitarias ni de rastreo; solo almacenamiento técnico de idioma (<code>sessionStorage</code>) y las cookies antifraude propias de Stripe en su checkout.</p>
       </article>
