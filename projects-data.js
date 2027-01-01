@@ -400,3 +400,4 @@ window.LURVAL_PROJECTS = window.LURVAL_PROJECTS.filter((p) => p.id !== "woo-audi
 window.LURVAL_PROJECTS = window.LURVAL_PROJECTS.filter((p) => p.id !== "obra-entregada"); // retirado
 window.LURVAL_PROJECTS = window.LURVAL_PROJECTS.filter((p) => p.id !== "factura-energia-locales"); // retirado
 window.LURVAL_PROJECTS = window.LURVAL_PROJECTS.filter((p) => p.id !== "varadero-vivo"); // retirado
+window.LURVAL_PROJECTS = window.LURVAL_PROJECTS.filter((p) => p.id !== "casa-en-red"); // retirado
