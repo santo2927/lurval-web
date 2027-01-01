@@ -396,3 +396,4 @@ window.LURVAL_PROJECTS = [
   },
 ];
 window.LURVAL_PROJECTS = window.LURVAL_PROJECTS.filter((p) => p.id !== "bici-vale"); // retirado
+window.LURVAL_PROJECTS = window.LURVAL_PROJECTS.filter((p) => p.id !== "woo-audit"); // retirado
