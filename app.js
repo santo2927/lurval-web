@@ -344,7 +344,13 @@ function renderPrivacyView() {
           <li><strong>Formulario de contacto:</strong> Tratamos los datos que envíes en <a href="/contacto" data-spa-link="/contacto">/contacto</a> solo para responder a tu consulta.</li>
         </ul>
         <p><strong>Seguridad bancaria:</strong> Lurval <strong>nunca recibe ni almacena</strong> el número de tu tarjeta ni tu CVC; todo ocurre en la infraestructura PCI-DSS Nivel 1 de <strong>Stripe Payments Europe, Ltd.</strong></p>
-        <p><strong>NutriSync en uso real:</strong> tratamos los datos de la cuenta del especialista y, por encargo suyo, los de sus clientes: plan de comidas y entrenos, peso, lo que cuentan en su ficha, los mensajes del chat y el resumen de los entrenos que suben. El archivo del reloj se lee en el dispositivo y no guardamos el recorrido.</p>
+        <p><strong>NutriSync en uso real:</strong> tratamos los datos de la cuenta del especialista y, por encargo suyo, los de sus clientes: plan de comidas y entrenos, peso, lo que cuentan en su ficha, los mensajes del chat y el resumen de los entrenos que suben. El archivo del reloj se lee en el dispositivo y no guardamos el recorrido. También, si el cliente los envía, sus medidas, sus fotos de progreso y sus respuestas a los formularios.</p>
+        <p><strong>Apps que conecta el cliente (opcional):</strong> conectar una app lo decide siempre el cliente desde su móvil.</p>
+        <ul>
+          <li><strong>Datos de salud del móvil (Health Connect):</strong> la app de Android solo lee entrenos (con su distancia y sus calorías), peso y grasa corporal. Sirven para que su especialista ajuste el plan y para mostrarle su progreso. No se usan para publicidad, no se venden y no se escribe nada en Health Connect. El permiso se retira en NutriSync o en los ajustes del móvil.</li>
+          <li><strong>Hevy:</strong> leemos sus entrenos y dejamos en su cuenta las rutinas de su plan. Al desconectarlo se borran de NutriSync el acceso y los entrenos que llegaron de Hevy.</li>
+        </ul>
+        <p><strong>Fotos de progreso:</strong> se guardan cifradas, solo las ven el cliente y su especialista, y no se envían al asistente de IA. El cliente puede borrarlas cuando quiera.</p>
         <h2>3. Base jurídica y encargados del tratamiento</h2>
         <ul>
           <li><strong>Bases legales:</strong> Ejecución precontractual/contractual (Art. 6.1.b RGPD), obligaciones fiscales (Art. 6.1.c) y consentimiento (Art. 6.1.a).</li>
@@ -352,7 +358,7 @@ function renderPrivacyView() {
         </ul>
         <h2>4. NutriSync: datos de salud y asistente de IA</h2>
         <p>El responsable de los datos de cada cliente es su especialista. Lurval los trata como encargado, según el acuerdo de tratamiento de datos que el especialista acepta al registrarse. La aplicación y su base de datos están en Cloudflare.</p>
-        <p><strong>Asistente de IA (opcional):</strong> solo contesta si el especialista lo activa y el cliente lo acepta, y el cliente puede desactivarlo cuando quiera. Entonces se envían su plan, su ficha y los últimos mensajes, sin su nombre, a OpenRouter y al proveedor del modelo, que pueden estar fuera de la UE. Pedimos que no los guarden ni entrenen con ellos. El especialista ve todas las respuestas. El asistente puede equivocarse y no sustituye a un médico.</p>
+        <p><strong>Asistente de IA (opcional):</strong> solo contesta si el especialista lo activa y el cliente lo acepta, y el cliente puede desactivarlo cuando quiera. Entonces se envían su plan, su ficha, sus entrenos, sus medidas, sus respuestas a los formularios y los últimos mensajes, sin su nombre, a OpenRouter y al proveedor del modelo, que pueden estar fuera de la UE. Pedimos que no los guarden ni entrenen con ellos. El especialista ve todas las respuestas. El asistente puede equivocarse y no sustituye a un médico.</p>
         <h2>5. Conservación, derechos y cookies</h2>
         <p>Si un proyecto no nace, liberamos tu retención al 100 % y no te enviamos spam. Puedes ejercer tus derechos RGPD (acceso, rectificación, supresión, oposición, limitación y portabilidad) desde <a href="/contacto" data-spa-link="/contacto">/contacto</a> o reclamar ante la <a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer">AEPD</a>. No instalamos cookies publicitarias ni de rastreo; solo almacenamiento técnico de idioma (<code>sessionStorage</code>) y las cookies antifraude propias de Stripe en su checkout.</p>
       </article>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lurval — Democratizamos el software</title>
+  <meta name="description" content="Lurval: suite de productos digitales validados en abierto. Prueba las demos en Public Beta y reserva por 1 € reembolsable." />
+  <meta property="og:title" content="Lurval — Democratizamos el software" />
+  <meta property="og:description" content="Prueba nuestras demos en Public Beta y apoya los proyectos que quieres ver en LIVE con 1 € reembolsable." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.lurval.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg?v=7" />
+  <link rel="stylesheet" href="/styles.css?v=9" />
+  <link rel="stylesheet" href="/header.css?v=3" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <header class="lurval-nav-wrap">
+    <nav class="lurval-nav">
+      <a class="lurval-brand" href="/" data-spa-link="/">
+        <img class="lurval-brand-logo" src="/logo.svg?v=7" alt="Lurval logo" width="34" height="34" />
+        <span>lurval<span class="lurval-brand-dot">.com</span></span>
+      </a>
+      <div class="lurval-nav-links" id="navLinks">
+        <a href="/aviso-legal" data-spa-link="/aviso-legal" data-i18n="nav_legal">Aviso Legal</a>
+        <a href="/privacidad" data-spa-link="/privacidad" data-i18n="nav_privacy">Privacidad</a>
+        <a href="/terminos" data-spa-link="/terminos" data-i18n="nav_terms">Términos</a>
+        <a href="/contacto" data-spa-link="/contacto" data-i18n="nav_contact">Contacto</a>
+      </div>
+      <div class="lurval-nav-actions">
+        <button id="langToggle" class="lurval-btn-lang" type="button" aria-label="Switch language">EN</button>
+        <a class="lurval-btn-linkedin" href="https://www.linkedin.com/company/147141195" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="spaRoot"></main>
+
+  <footer class="container footer">
+    <span>© <span id="year"></span> Lurval · Madrid, Spain</span>
+    <span class="footer-links">
+      <a href="/aviso-legal" data-spa-link="/aviso-legal" data-i18n="nav_legal">Aviso Legal</a>
+      <a href="/privacidad" data-spa-link="/privacidad" data-i18n="nav_privacy">Privacidad</a>
+      <a href="/terminos" data-spa-link="/terminos" data-i18n="nav_terms">Términos</a>
+      <a href="/contacto" data-spa-link="/contacto" data-i18n="nav_contact">Contacto</a>
+      <a href="https://www.linkedin.com/company/147141195" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </span>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/sprints-config.js?v=4"></script>
+  <script src="/projects-data.js?v=9"></script>
+  <script src="/app.js?v=17"></script>
+<script defer src="/a.js"></script>
+</body>
+</html>
