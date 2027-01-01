@@ -398,3 +398,4 @@ window.LURVAL_PROJECTS = [
 window.LURVAL_PROJECTS = window.LURVAL_PROJECTS.filter((p) => p.id !== "bici-vale"); // retirado
 window.LURVAL_PROJECTS = window.LURVAL_PROJECTS.filter((p) => p.id !== "woo-audit"); // retirado
 window.LURVAL_PROJECTS = window.LURVAL_PROJECTS.filter((p) => p.id !== "obra-entregada"); // retirado
+window.LURVAL_PROJECTS = window.LURVAL_PROJECTS.filter((p) => p.id !== "factura-energia-locales"); // retirado
